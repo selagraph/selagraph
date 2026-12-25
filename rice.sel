@@ -1,6 +1,7 @@
 #!/usr/bin/env selagraph
 
 `preamble
+mode: interpretive
 
 use iso-standard
 use stem
@@ -64,8 +65,14 @@ iso-standard {
   example.caption: Figure
 }
 
+// An assertion states a property of the document; it produces no content.
+assert count(sections[type ~= "*.section.scope"]) == 1
+assert count(sections[type ~= "*.section.terms_and_defs"]) == 1
+assert count(terms) > 0
 
-~~ { iso-standard.foreword }
+
+~~ Foreword
+type: iso-standard.section.foreword
 
 <iso-standard.foreword.boilerplate>
 
@@ -97,7 +104,8 @@ does not contain requirements, recommendations or permissions.
 For further information on the Foreword, see *ISO/IEC Directives, Part 2, 2016, Clause 12.*
 }
 
-~~ { iso-standard.introduction }
+~~ Introduction
+type: iso-standard.section.introduction
 
 this.secnum = nil
 
@@ -132,6 +140,7 @@ in techniques of conservation.
 
 
 ~~~ Patent Notice
+type: iso-standard.section.clause
 
 The International Organization for Standardization (ISO) draws
 attention to the fact that it is claimed that compliance with
@@ -161,7 +170,7 @@ those identified above. ISO shall not be held responsible for
 identifying any or all such patent rights.
 
 ~~ Scope
-  type: iso-standard.section.scope
+type: iso-standard.section.scope
 
 This document specifies minimum requirements and test methods for rice
 (_Oryza sativa L._).
@@ -172,9 +181,8 @@ reconditioning.
 
 It is not applicable to cooked rice products.
 
-~~
+~~ Normative References
 type: iso-standard.section.normref
-title: Normative References
 
 iso-standard.normref.boilerplate(only: below)
 
@@ -188,13 +196,17 @@ bibgroup.new(:normative) {
   iso24333 = bib.iso(code: 24333)
 }
 
-{ norm_refs.as_list }
+rule normative-refs {
+  for ref in norm_refs { entry(ref) }
+}
+
+assert count(norm_refs) > 0
 
 
 ~~ Terms and Definitions
 type: iso-standard.section.terms_and_defs
 
-iso-standard.terms_and_defs.boilerplate(below)
+iso-standard.terms_and_defs.boilerplate(only: below)
 
 iso-standard.term (
   term = paddy
@@ -303,8 +315,10 @@ source: <<iso14864,section 3.1>>
 
 :sectnums:
 ~~ Specifications
+type: iso-standard.section.clause
 
 ~~~ General, organoleptic and health characteristics
+type: iso-standard.section.clause
 
 Kernels of rice, whether parboiled, husked or milled, and whether whole or broken, shall be sound, clean and free from foreign odours or odour which indicates deterioration.
 
@@ -313,6 +327,7 @@ The levels of additives and pesticide residues and other contaminants shall not 
 The presence of living insects which are visible to the naked eye is not permitted. This should be determined before separating the bulk sample into test samples.
 
 ~~~ Physical and chemical characteristics
+type: iso-standard.section.clause
 
 ~~~~ {blank}
 
@@ -364,19 +379,25 @@ NOTE: Only full red husked (cargo) rice is considered in this table.
 
 [[clause5]]
 ~~ Sampling
+type: iso-standard.section.clause
+
 Sampling shall be carried out in accordance with <<iso24333,clause 5>>
 
 ~~ Test methods
+type: iso-standard.section.clause
 
 ~~~ Moisture content
+type: iso-standard.section.clause
 
 Determine the mass fraction of moisture in accordance with the method specified in <<iso712>>.
 
 ~~~ Waxy rice content
+type: iso-standard.section.clause
 
 Determine the mass fraction of waxy rice. <<AnnexB>> gives an example of a suitable method.
 
 ~~~ Nitrogen content and crude protein content
+type: iso-standard.section.clause
 
 Determine the nitrogen content and crude protein content in accordance with either <<iso16634,clause 9>>, or <<iso20483>>. For details on the determination of protein content using the Kjeldahl method, see Reference <<ref12>> in the Bibliography. For details concerning the use of the Dumas method, see References <<ref10>> and <<ref16>>.
 
@@ -384,26 +405,32 @@ Determine the nitrogen content and crude protein content in accordance with eith
 Calculate the crude protein content of the dry product by multiplying the value of the nitrogen content by the conversion factor specified in <<iso20483,annex C>> and Table C.1, that is adapted to the type of cereals or pulses <<ref13,fn>><<ref14,fn>> and to their use.
 
 ~~~ Gelatinization time
+type: iso-standard.section.clause
 
 Determine the gelatinization time, stem:[t_90], for rice kernels during cooking. An example of a typical curve is given in <<figureC-1>>. Three typical stages of gelatinization are shown in <<figureC-2>>.
 
 Report the results as specified in <<clause7>>.
 
 ~~~ Husked rice yield
+type: iso-standard.section.clause
 
 ~~~~ Determination
+type: iso-standard.section.clause
 
 CAUTION: Only use paddy or parboiled rice for the determination of husked rice yield.
 
 Determine the husked rice yield in accordance with <<iso6646>>.
 
 ~~~~ Precision
+type: iso-standard.section.clause
 
 ~~~~~ Interlaboratory test
+type: iso-standard.section.clause
 
 The results of an interlaboratory test are given in <<AnnexD>> for information
 
 ~~~~~ Repeatability
+type: iso-standard.section.clause
 
 The absolute difference between two independent single test results, obtained using the same method on identical test material in the same laboratory by the same operator using the same equipment within a short interval of time, shall not exceed the arithmetic mean of the values for stem:[r] obtained from the interlaboratory study for husked rice in more than 5 % of cases:
 
@@ -417,6 +444,7 @@ where
 stem:[r]:: is the repeatability limit.
 
 ~~~~~ Reproducibility
+type: iso-standard.section.clause
 
 The absolute difference between two single test results, obtained using the same method on identical test material in different laboratories by different operators using different equipment, shall not exceed the arithmetic mean of the values for stem:[R] obtained from the interlaboratory study in more than 5 % of cases:
 
@@ -431,6 +459,7 @@ stem:[R]:: is the reproducibility limit.
 
 [[clause7]]
 ~~ Test report
+type: iso-standard.section.clause
 
 For each test method, the test report shall specify the following:
 
@@ -445,24 +474,29 @@ For each test method, the test report shall specify the following:
 . the date of the test.
 
 ~~ Packaging
+type: iso-standard.section.clause
 
 The packaging shall not transmit any odour or flavour to the product and shall not contain substances which may damage the product or constitute a health risk.
 
 If bags are used, they shall comply with the requirements of <<iso8351-1,clause 9>>, or <<iso8351-2>>, as appropriate.
 
 ~~ Marking
+type: iso-standard.section.clause
 
 The packages shall be marked or labelled as required by the country of destination.
 
 [[AnnexA]]
 [appendix,obligation=normative]
 ~~ Determination of defects
+type: iso-standard.section.annex
 
 ~~~ Principle
+type: iso-standard.section.clause
 
 Extraneous matter, broken kernels, damaged kernels and other kinds of rice are separated manually according to the following types: husked rice, milled rice, husked parboiled rice and milled parboiled rice. Each type is then weighed.
 
 ~~~ Apparatus
+type: iso-standard.section.clause
 
 The usual laboratory apparatus and, in particular, the following.
 
@@ -498,10 +532,12 @@ of diameter 100 mm ± 5 mm; seven per test sample.
 which can be read to the nearest 0,01 g.
 
 ~~~ Sampling
+type: iso-standard.section.clause
 
 See <<clause5>>.
 
 ~~~ Procedure
+type: iso-standard.section.clause
 
 [[AnnexA-4-1]]
 ~~~~ Preparation of test sample
@@ -515,12 +551,14 @@ All parts of kernels which get stuck in the perforations of a sieve should be co
 image::rice_images/rice_image1.png[]
 
 ~~~ Determination
+type: iso-standard.section.clause
 
 Weigh, to the nearest 0,1 g, one of the test samples obtained in accordance with <<AnnexA-4-1>> and separate the different defects into the bowls (<<AnnexA-2-6>>). When a kernel has several defects, classify it in the defect category for which the maximum permissible value is the lowest (see <<table1>>).
 
 Weigh, to the nearest 0,01 g, the fractions so obtained.
 
 ~~~ Calculation
+type: iso-standard.section.clause
 
 Express the mass fraction of each defect using <<formulaA-1>>:
 
@@ -537,18 +575,22 @@ stem:[m_D]:: is the mass, in grams, of grains with that defect;
 stem:[m_S]:: is the mass, in grams, of the test sample.
 
 ~~~ Test report
+type: iso-standard.section.clause
 
 Report the results as specified in <<clause7>>.
 
 [[AnnexB]]
 [appendix,obligation=informative]
 ~~ Determination of the waxy rice content of parboiled rice
+type: iso-standard.section.annex
 
 ~~~ Principle
+type: iso-standard.section.clause
 
 Waxy rice kernels have a reddish brown colour when stained in an iodine solution, while non-waxy rice kernels show a dark blue colour.
 
 ~~~ Apparatus
+type: iso-standard.section.clause
 
 The usual laboratory apparatus and, in particular, the following.
 
@@ -589,6 +631,7 @@ with long rounded apertures of (1 mm stem:[{:(+0.02),(0):}] mm) &times; (20 mm s
 ~~~~ Tissue paper.
 
 ~~~  Reagents
+type: iso-standard.section.clause
 
 WARNING: Direct contact of iodine with skin can cause lesions so care should be taken in handling iodine. Iodine vapour is very irritating to eyes and mucous membranes.
 
@@ -613,27 +656,35 @@ obtained by diluting the stock solution (<<AnnexB-3-2>>) two times (by volume) w
 Prepare fresh daily.
 
 ~~~ Sampling
+type: iso-standard.section.clause
 
 Sampling shall be carried out in accordance with <<clause5>>.
 
 ~~~ Determination
+type: iso-standard.section.clause
 
 ~~~~ {blank}
+
 Weigh a portion of about 100 g of milled rice and put it into a glass beaker (<<AnnexB-2-2>>).
 
 ~~~~ {blank}
+
 Add enough iodine working solution (<<AnnexB-3-3>>) to soak the kernels, and stir (<<AnnexB-2-5>>) until all the kernels are submerged under the solution. Let the kernels soak in the solution for 30 s.
 
 ~~~~ {blank}
+
 Pour the rice and solution into a wire sieve (<<AnnexB-2-4>>), and shake the basket slightly in order to drain out the solution. Then place the wire sieve on a piece of tissue paper (<<AnnexB-2-7>>) to absorb the excess liquid.
 
 ~~~~ {blank}
+
 Pour the stained kernels into a bowl (<<AnnexB-2-3>>). Using tweezers or forceps (<<AnnexB-2-6>>), separate the reddish brown kernels of waxy rice from the dark blue kernels of non-waxy rice.
 
 ~~~~ {blank}
+
 Weigh the waxy rice portion (stem:[m_1]) and the non-waxy rice portion (stem:[m_2]) to the nearest 0,1 g.
 
 ~~~ Calculation
+type: iso-standard.section.clause
 
 Calculate the mass fraction, expressed as a percentage, of the waxy rice, stem:[w_(wax)], using <<formulaB-1>>:
 
@@ -649,12 +700,14 @@ stem:[m_1]:: is the mass, expressed in grams, of the waxy rice portion;
 stem:[m_2]:: is the mass, expressed in grams, of the non-waxy rice portion.
 
 ~~~ Test report
+type: iso-standard.section.clause
 
 Report the results as specified in <<clause7>>, giving the results calculated using <<formulaB-1>>.
 
 [[AnnexC]]
 [appendix,obligation=informative]
 ~~ Gelatinization
+type: iso-standard.section.annex
 
 <<figureC-1>> gives an example of a typical gelatinization curve. <<figureC-2>> shows the three stages of gelatinization.
 
@@ -689,6 +742,7 @@ image::rice_images/rice_image3_3.png[]
 [[AnnexD]]
 [appendix,obligation=informative]
 ~~ Results of interlaboratory test for husked rice yields
+type: iso-standard.section.annex
 
 An interlaboratory test <<ref15>> was carried out by the ENR [Rice Research Centre (Italy)] in accordance with <<iso5725-1>> and <<iso5725-2>>, with the participation of 15 laboratories. Each laboratory carried out three determinations on four different types of kernel. The statistical results are shown in <<tableD-1>>.
 
@@ -712,6 +766,7 @@ An interlaboratory test <<ref15>> was carried out by the ENR [Rice Research Cent
 
 [appendix,obligation=informative]
 ~~ Extraneous information
+type: iso-standard.section.annex
 
 _This appendix is not in the original Rice model document, and is inserted to illustrate elements absent from
 that document: block quotes, source code, and examples._
@@ -730,12 +785,14 @@ _____
 --
 puts "Hello, world."
 --
+
 ~~~~
 
 
 
 [bibliography]
 ~~ Bibliography
+type: iso-standard.section.bibliography
 
 * [[[iso3696,ISO 3696]]], _Water for analytical laboratory use -- Specification and test methods_
 
@@ -768,4 +825,3 @@ puts "Hello, world."
 * [[[ref15,15]]] [smallcap]#Ranghino F.# Evaluation of rice resistance to cooking, based on the gelatinization time of kernels. _Il Riso_. 1966, *XV* pp 117-127
 
 * [[[ref16,16]]] [smallcap]#Tkachuk R.# Nitrogen-to-protein conversion factors for cereals and oilseed meals. _Cereal Chem._ 1969, *46* (4) pp 419-423
-
