@@ -4,6 +4,8 @@
 Tracked by [selagraph/selagraph#32](https://github.com/selagraph/selagraph/issues/32).
 Child issues: [#33 compliance kits](https://github.com/selagraph/selagraph/issues/33) · [#34 standards-as-code showcase](https://github.com/selagraph/selagraph/issues/34) · [#35 design-partner and proof program](https://github.com/selagraph/selagraph/issues/35) · [#36 community, partner, analyst and standards engagement](https://github.com/selagraph/selagraph/issues/36).
 
+Canonical LML interchange programme: [#38 (umbrella)](https://github.com/selagraph/selagraph/issues/38); see §4.9.
+
 > **Status: proposal for owner approval.** This document records research, analysis and proposals. It makes no claim of an external filing, partnership, liaison, talk, analyst briefing, post, media placement or registry submission that has not happened. Every such action is a proposal that requires the owner's prior approval before it is performed (§4.4), and no third-party repository is contacted or filed against.
 
 ## 0. Method and evidence grades
@@ -255,6 +257,7 @@ Priorities: **P0** = credibility (the USP is not provable without it); **P1** = 
 | **P1** | Complete LSP capabilities (references, semantic tokens, inlay hints, document links, workspace symbols) | [selagraph-rs#155](https://github.com/selagraph/selagraph-rs/issues/155) |
 | **P1** | Extension 2 diagram surfaces and R4 visual/domain projection targets | [selagraph-rs#147](https://github.com/selagraph/selagraph-rs/issues/147) |
 | **P1** | IANA media type/suffix registration, standalone grammar artifact and standards-alignment statement (owner-approved submission) | [docs#59](https://github.com/selagraph/docs/issues/59) |
+| **P1** | Canonical LML interchange programme: canonical LML 1.0, the `selm:` profile, Primmel embedding and evaluator delegation | [selagraph/selagraph#38](https://github.com/selagraph/selagraph/issues/38) and its child issues |
 | **P1** | Persona learning paths and migration, interop, security, accessibility and localisation guides | [docs#60](https://github.com/selagraph/docs/issues/60) |
 | **P1** | Design-partner, case-study and measurable-proof programme | [selagraph/selagraph#35](https://github.com/selagraph/selagraph/issues/35) |
 | **P1** | Community, partner, analyst and standards-engagement plan (owner-approved outreach) | [selagraph/selagraph#36](https://github.com/selagraph/selagraph/issues/36) |
@@ -262,6 +265,58 @@ Priorities: **P0** = credibility (the USP is not provable without it); **P1** = 
 | **P1** | Website proof and agent surfaces: examples gallery, status/conformance/roadmap, agent-readiness bundle, content accuracy, tools page, accessibility/i18n, search/provenance | [site#46](https://github.com/selagraph/selagraph.github.io/issues/46), [#47](https://github.com/selagraph/selagraph.github.io/issues/47), [#48](https://github.com/selagraph/selagraph.github.io/issues/48), [#49](https://github.com/selagraph/selagraph.github.io/issues/49), [#50](https://github.com/selagraph/selagraph.github.io/issues/50), [#51](https://github.com/selagraph/selagraph.github.io/issues/51), [#52](https://github.com/selagraph/selagraph.github.io/issues/52) |
 | **P2** | Streaming/incremental evaluation at scale, caching, parallel builds (measured) | [selagraph-rs#153](https://github.com/selagraph/selagraph-rs/issues/153) |
 | **P2** | Conformance badge, training and certification, plugin ecosystem, model-registry contribution process | [selagraph/selagraph#36](https://github.com/selagraph/selagraph/issues/36), [selagraph-models#4](https://github.com/selagraph/selagraph-models/issues/4) |
+
+### 4.9 Canonical LML interchange programme (Selagraph ↔ Primmel)
+
+**Analysis.** Selagraph and Primmel must share one interchange interface without
+losing either language's native capabilities. The interface is canonical LutaML
+LML 1.0 (RS 3001 and RS 3010). Language-specific constructs are versioned
+canonical LML profile models in reserved namespaces — `primmel` →
+`urn:primmel:vocab:`, `selm` → `https://www.selagraph.org/ns/selm#` — with a
+`<prefix>::Profile` manifest (name, version, namespace, uri, evaluator,
+constructs). A document declares namespace and `require "<profile>/<version>"`.
+No keyword is added to the LML core.
+
+**Architecture.**
+
+- **Capabilities.** The manifest is the capability manifest; capability
+  negotiation compares what a document requires with what a processor supports,
+  delegates or refuses. A capability is never silently dropped or assumed.
+- **Asymmetry.** Selagraph owns document/model-graph authoring, prose,
+  localization, templates and views, evaluation and assertions, projections and
+  agent/runtime surfaces. Primmel owns executable smart-standards semantics:
+  subjects, requirements and limits, OCL constraints, conformance tests,
+  verdicts, evidence, processes and state machines, forms and passports.
+- **No loss.** A processor preserves foreign-profile data losslessly and
+  re-emits it; a foreign profile round-trips. There is no lossy "lowest common
+  denominator" interchange.
+- **No reimplementation.** Selagraph embeds Primmel profile models as external
+  canonical LML model libraries, preserves Primmel-only constructs, and never
+  reimplements Primmel semantics; an optional evaluator adapter delegates
+  Primmel checks/evaluation, and without one the executable semantics are
+  refused with diagnostics. The `selm:` profile carries the Selagraph model
+  extension, and a `.selm` model file round-trips losslessly through canonical
+  LML.
+
+**Milestones.**
+
+| Milestone | Scope | Issue(s) |
+|---|---|---|
+| Shared LML contract | canonical LML profile and interchange contract; implementation and Rust parity | [lutaml/docs#27](https://github.com/lutaml/docs/issues/27), [lutaml/lutaml#2111](https://github.com/lutaml/lutaml/issues/2111), [lutaml/lutaml-rs#205](https://github.com/lutaml/lutaml-rs/issues/205) |
+| Specification | Extension 12 and G6; Core 0/I/II, Extension 1, R1/R3/R4/R5/R6/R7/R8 updates | [selagraph/docs#63](https://github.com/selagraph/docs/issues/63) |
+| Engine | full canonical LML 1.0 support, `selm:` profile and `.selm` round-trip, Primmel model embedding, evaluator adapter and capability negotiation, CLI/C ABI/wasm/MCP surfaces | [selagraph-rs#161](https://github.com/selagraph/selagraph-rs/issues/161), [#162](https://github.com/selagraph/selagraph-rs/issues/162), [#163](https://github.com/selagraph/selagraph-rs/issues/163), [#164](https://github.com/selagraph/selagraph-rs/issues/164), [#165](https://github.com/selagraph/selagraph-rs/issues/165) |
+| Conformance | canonical LML and cross-profile interchange cases (core LML, Selagraph and Primmel profiles) | [selagraph/testsuite#17](https://github.com/selagraph/testsuite/issues/17) |
+| Profile model libraries | publish the `selm` and `primmel` profile model libraries in the registry | [selagraph/selagraph-models#5](https://github.com/selagraph/selagraph-models/issues/5) |
+| Website and agent surfaces | canonical LML interchange, the Selagraph profile and Primmel interoperability on the site and agent surfaces | [selagraph/selagraph.github.io#56](https://github.com/selagraph/selagraph.github.io/issues/56) |
+| Primmel programme | Primmel as a canonical LML profile and the interchange with Selagraph | [primmel/spec#108](https://github.com/primmel/spec/issues/108) |
+
+**Umbrella:** [selagraph/selagraph#38](https://github.com/selagraph/selagraph/issues/38).
+
+**Owner-decision boundaries.** The specification edition and version; the
+versions of the `selm` and `primmel` profiles and of the canonical LML contract;
+deprecation windows; release decisions; and any external, publication or
+registry submission are the owner's decision. Implementation reports options
+and waits for the decision.
 
 ---
 
@@ -341,6 +396,7 @@ All links were gathered in the 2026-12-31 search pass; see §0 for the evidence 
 ### Workspace issues referenced
 
 - Design repo: [#32](https://github.com/selagraph/selagraph/issues/32) (this roadmap), [#33](https://github.com/selagraph/selagraph/issues/33) (compliance kits), [#34](https://github.com/selagraph/selagraph/issues/34) (standards-as-code showcase), [#35](https://github.com/selagraph/selagraph/issues/35) (design partners and proof), [#36](https://github.com/selagraph/selagraph/issues/36) (community and outreach plan).
+- Canonical LML interchange: [selagraph/selagraph#38](https://github.com/selagraph/selagraph/issues/38) (umbrella); [selagraph-rs#161](https://github.com/selagraph/selagraph-rs/issues/161)–[#165](https://github.com/selagraph/selagraph-rs/issues/165); [docs#63](https://github.com/selagraph/docs/issues/63); [testsuite#17](https://github.com/selagraph/testsuite/issues/17); [selagraph-models#5](https://github.com/selagraph/selagraph-models/issues/5); [selagraph.github.io#56](https://github.com/selagraph/selagraph.github.io/issues/56); shared contract [lutaml/docs#27](https://github.com/lutaml/docs/issues/27), [lutaml/lutaml#2111](https://github.com/lutaml/lutaml/issues/2111), [lutaml/lutaml-rs#205](https://github.com/lutaml/lutaml-rs/issues/205); Primmel [primmel/spec#108](https://github.com/primmel/spec/issues/108).
 - Engine (`selagraph/selagraph-rs`): [#146](https://github.com/selagraph/selagraph-rs/issues/146)–[#157](https://github.com/selagraph/selagraph-rs/issues/157).
 - Specification (`selagraph/docs`): [#55](https://github.com/selagraph/docs/issues/55)–[#60](https://github.com/selagraph/docs/issues/60).
 - Testsuite: [selagraph/testsuite#15](https://github.com/selagraph/testsuite/issues/15). Models: [selagraph/selagraph-models#4](https://github.com/selagraph/selagraph-models/issues/4).
