@@ -11,9 +11,96 @@ The 2027 state-of-the-art positioning, USP proof matrix, audience analysis,
 beachheads and quarterly roadmap are in link:ROADMAP-2027.md[ROADMAP-2027.md],
 tracked by https://github.com/selagraph/selagraph/issues/32[selagraph/selagraph#32].
 
+The canonical LML interchange program between Selagraph and Primmel is tracked
+by https://github.com/selagraph/selagraph/issues/38[selagraph/selagraph#38].
+
 The sections below preserve the original design statement of the project
 (first written as "`Imaginary Textual`"), from which Selagraph's goals and
 principles are drawn.
+
+== Canonical LML interchange with Primmel
+
+Selagraph and Primmel share one interchange interface: canonical LutaML LML 1.0
+(RS 3001 and RS 3010). Language-specific constructs are not new keywords of
+LML. They are versioned canonical LML profile models in reserved namespaces:
+
+* `primmel` — `urn:primmel:vocab:`, owned by Primmel;
+* `selm` — `https://www.selagraph.org/ns/selm#`, owned by Selagraph.
+
+A profile declares a `<prefix>::Profile` manifest (name, version, namespace,
+uri, evaluator, constructs) — the capability manifest — and a document declares
+the profiles it requires with `require "<profile>/<version>"` and binds their
+namespaces. The LML core grammar stays fixed.
+
+=== Architecture
+
+* *Capabilities.* A profile manifest lists the capability names the profile
+  declares; capability negotiation compares the required manifest with what a
+  processor supports, delegates or refuses. No capability is silently dropped
+  or assumed.
+* *Asymmetry.* Selagraph owns document and model-graph authoring, prose,
+  localization, templates and views, evaluation and assertions, projections,
+  and the agent and runtime surfaces. Primmel owns executable smart-standards
+  semantics: subjects, requirements and limits, OCL constraints, conformance
+  tests, verdicts, evidence, processes and state machines, forms and passports.
+* *No loss.* A processor that does not own a profile preserves its data
+  losslessly and re-emits it; a foreign profile round-trips. There is no lossy
+  "lowest common denominator" interchange.
+* *No reimplementation.* Selagraph embeds Primmel profile models as external
+  canonical LML model libraries, as it embeds Relaton or glossarist, and
+  preserves Primmel-only constructs. It never reimplements Primmel semantics:
+  an optional evaluator adapter delegates Primmel checks and evaluation, and
+  without one the executable semantics are refused with diagnostics.
+* *The Selagraph profile.* The `selm:` profile carries the Selagraph model
+  extension (document profile, regions, annotations and the rest); a `.selm`
+  model file round-trips losslessly through canonical LML.
+
+The normative contract is Selagraph Extension 12 (*Canonical LML profiles and
+interchange*) in link:https://github.com/selagraph/docs[selagraph/docs]; Guide
+G6 is the worked path.
+
+=== Milestones
+
+[cols="2,3,2",options="header"]
+|===
+| Milestone | Scope | Issue
+
+| Shared LML contract
+| the canonical LML profile and interchange contract, implementation and Rust parity
+| https://github.com/lutaml/docs/issues/27[lutaml/docs#27], https://github.com/lutaml/lutaml/issues/2111[lutaml/lutaml#2111], https://github.com/lutaml/lutaml-rs/issues/205[lutaml/lutaml-rs#205]
+
+| Specification
+| Extension 12 and Guide G6; Core 0/I/II, Extension 1, R1/R3/R4/R5/R6/R7/R8 updates
+| https://github.com/selagraph/docs/issues/63[selagraph/docs#63]
+
+| Engine
+| full canonical LML 1.0 support, the `selm:` profile and `.selm` round-trip, Primmel model embedding, evaluator adapter and capability negotiation, CLI/C ABI/wasm/MCP surfaces
+| https://github.com/selagraph/selagraph-rs/issues/161[selagraph/selagraph-rs#161]–https://github.com/selagraph/selagraph-rs/issues/165[#165]
+
+| Conformance
+| canonical LML and cross-profile interchange cases (core LML, Selagraph and Primmel profiles)
+| https://github.com/selagraph/testsuite/issues/17[selagraph/testsuite#17]
+
+| Profile model libraries
+| publish the `selm` and `primmel` profile model libraries in the registry
+| https://github.com/selagraph/selagraph-models/issues/5[selagraph/selagraph-models#5]
+
+| Website and agent surfaces
+| canonical LML interchange, the Selagraph profile and Primmel interoperability on the site and agent surfaces
+| https://github.com/selagraph/selagraph.github.io/issues/56[selagraph/selagraph.github.io#56]
+
+| Primmel programme
+| Primmel as a canonical LML profile and the interchange with Selagraph
+| https://github.com/primmel/spec/issues/108[primmel/spec#108]
+|===
+
+=== Owner-decision boundaries
+
+The following are the owner's decision and are never inferred by
+implementation: the specification edition and version; the versions of the
+`selm` and `primmel` profiles and of the canonical LML contract; deprecation
+windows; release decisions; and any external, publication or registry
+submission. An implementation reports options and waits for the decision.
 
 
 == Goals
