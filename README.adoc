@@ -1,7 +1,19 @@
-= Imaginary Textual
+= Selagraph
 
-This is the working repository of a textual syntax based on the textual model
-of https://github.com/riboseinc/isodoc[`BasicDocument`].
+Selagraph is a *model-graph authoring language*: a document is a typed,
+executable model graph. One readable text surface imports LML models as its
+vocabulary, holds prose and typed graph nodes alike, evaluates and asserts over
+its own graph, and projects the same source deterministically to HTML, PDF,
+JSON, JSON-LD, XML, standards XML and agent-facing surfaces without
+re-authoring.
+
+The 2027 state-of-the-art positioning, USP proof matrix, audience analysis,
+beachheads and quarterly roadmap are in link:ROADMAP-2027.md[ROADMAP-2027.md],
+tracked by https://github.com/selagraph/selagraph/issues/32[selagraph/selagraph#32].
+
+The sections below preserve the original design statement of the project
+(first written as "`Imaginary Textual`"), from which Selagraph's goals and
+principles are drawn.
 
 
 == Goals
