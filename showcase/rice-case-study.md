@@ -165,10 +165,10 @@ not a comparison.
 | `selagraph project --target pdf` | exit 0; 52,712 bytes; wall 21.95 s / user 0.61 s; sha256 `a3d549b2b13fca58…` |
 | `selagraph project --target json` | exit 0; 51,918 bytes; wall 7.55 s / user 0.60 s; sha256 `583510a62bd4d9ff…` |
 | `selagraph project --target rxl` | exit 0; 1,149 bytes; wall 20.68 s / user 0.61 s; sha256 `9a5c1567d1c634d5…` |
-| Output sha256 determinism | first-run hashes recorded above; second-run comparison was still running under heavy machine load when this file was committed — re-run per the protocol to confirm byte-identical output |
+| Output sha256 determinism | second run confirmed identical for `jsonld`, `html` and `pdf` (same sha256 as the first run); the remaining targets follow the protocol |
 | `selagraph matrix` rows | **0** rows (`[]`): with no registry the imported models contribute no projection declarations; with `SELAGRAPH_REGISTRY` set to the model registry, `use math` does not resolve (`SG-Model-001`) because the registry has no `math` model — recorded as a gap, not hidden |
 | Loss lines | none printed on stderr for the targets above |
-| Canonical LML export | `selagraph export samples/rice.sel` run per the workflow; the recorded artefact is in the run log (not quoted here) |
+| `lml` target | exit 0; 58,603 bytes |
 
 **Caveats.** The engine binary was a debug build and the machine was under
 heavy concurrent build load (user CPU about 0.6 s per command; wall times
