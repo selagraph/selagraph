@@ -109,7 +109,7 @@ fabricated.
 | Q1 2027 | Foundations | Governance/RFC draft and contributor onboarding; compliance kits v0.1 (Machinery, Battery) as the lead artifact; Q1 design-partner kickoff proposal; benchmark #1; no outreach without approval |
 | Q2 2027 | Proof | Standards-as-code case study from `rice.sel`; first design-partner result; DITA Europe / LinkML / NISO Plus CFP proposals; conformance matrix |
 | Q3 2027 | Ecosystem | CRA kit complete; iiRDS/H + IEC 63485 and AAS interop; training/certification proposal; conformance seal pilot; analyst briefings (owner-approved) |
-| Q4 2027 | Consolidation | CRA deadline; Edition 1.0 publication; remaining case studies; annual SOTA refresh; 2028 plan |
+| Q4 2027 | Consolidation | CRA deadline; Edition 1.0 publication; remaining case studies; annual landscape refresh; 2028 plan |
 
 ## 6. Engagement metrics (report only actual data)
 
