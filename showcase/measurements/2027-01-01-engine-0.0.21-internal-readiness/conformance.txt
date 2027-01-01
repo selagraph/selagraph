@@ -1,0 +1,18 @@
+Suite: selagraph/testsuite at 1d69270dc4437fdc180a4d8fcee6c7911d780741
+(extracted read-only to /tmp/suite-0.0.21; this is the commit selagraph-v0.0.21 pins)
+Engine: selagraph 0.0.21 (binary sha256 0aa30b5550a1d512a3d2904a3fd5f70f9c634ccd4006f025c086186580a9b508)
+
+Validator: python3 tools/validate.py
+    527 cases, 25 samples, 12 interchange fixtures, 0 problems
+
+Runner: selagraph test --conformance . [--class <class>]
+    class: reader
+    0 failed, 25 passed
+    class: evaluator
+    0 failed, 49 passed
+    class: validator
+    0 failed, 114 passed
+    class: projector
+    0 failed, 151 passed
+    class: engine
+    0 failed, 527 passed

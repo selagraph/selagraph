@@ -1,0 +1,22 @@
+Proposed compliance cases run in a scratch mini-suite (never committed to selagraph/testsuite)
+
+Inputs (copied from this repository):
+    cases/compliance/machinery.yaml         <- compliance-kits/machinery-2023-1230/cases.proposed.yaml
+    cases/compliance/battery-passport.yaml  <- compliance-kits/battery-passport-2023-1542/cases.proposed.yaml
+    cases/compliance/cra.yaml               <- compliance-kits/cra-2024-2847/cases.proposed.yaml
+    fixtures/compliance/machinery/model.selm <- compliance-kits/machinery-2023-1230/model.selm
+    fixtures/compliance/dpp/model.selm       <- compliance-kits/battery-passport-2023-1542/model.selm
+    fixtures/compliance/cra/model.selm       <- compliance-kits/cra-2024-2847/model.selm
+    manifest.yaml documents: [compliance]
+
+Engine: selagraph 0.0.21 (sha256 0aa30b5550a1d512a3d2904a3fd5f70f9c634ccd4006f025c086186580a9b508)
+Command: selagraph test --conformance /tmp/mini-compliance-0.0.21
+Result:  class: engine
+         0 failed, 29 passed
+         exit 0
+
+Not run: testsuite/tools/validate.py on the mini-suite. The 527-case suite's
+traceability gate requires every clause in traceability/clauses.yaml and
+traceability/shall.yaml; adding compliance clauses is a selagraph/testsuite
+change and is proposed (compliance-kits/shared/validation-plan.md), not made
+by this readiness artefact.

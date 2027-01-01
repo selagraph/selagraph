@@ -15,7 +15,7 @@ aid, not legal advice; the regulation text in force governs.
 | File | Purpose |
 |---|---|
 | [model.selm](model.selm) | Canonical LML model: `InstructionSet`, `InstructionItem`, `TechnicalDocumentation`, the 20-value `ItemCode` enum and the `machinery` profile declaring `html`, `pdf`, `json`, `jsonld` projections. |
-| [example.sel](example.sel) | A complete digital instruction set: the 20 Annex III 1.7.4.2 content items, the Art. 10(7)–(8) fields, a technical-documentation block and assertions. Checks clean on engine 0.0.19. |
+| [example.sel](example.sel) | A complete digital instruction set: the 20 Annex III 1.7.4.2 content items, the Art. 10(7)–(8) fields, a technical-documentation block and assertions. Checks clean on engines 0.0.19 and 0.0.21. |
 | [obligations.sel](obligations.sel) | Art. 10(7)–(8) requirements, a limit and a conformance-test as `primmel.*` profile instances: preserved and delegated (`SG-Profile-004`). |
 | [assertions.md](assertions.md) | The assertion catalogue (model constraints C-MACH and document assertions A-MACH-01 to A-MACH-26) and seeded errors. |
 | [checklist.md](checklist.md) | Requirement → clause → model slot/assertion → projection → proposed case → status. |
@@ -28,13 +28,13 @@ aid, not legal advice; the regulation text in force governs.
 
 | Capability | Status |
 |---|---|
-| Model fill-in validation (`model.selm` + `example.sel`, assertions) | **Runs today** on engine 0.0.19 |
-| JSON-LD / JSON / HTML / PDF projections | **Runs today** |
+| Model fill-in validation (`model.selm` + `example.sel`, assertions) | **Runs today** on engine 0.0.21 |
+| JSON-LD / JSON / HTML / PDF projections | **Runs today** on engine 0.0.21 (deterministic across two runs; no emitted loss lines) |
 | Primmel requirement/limit/conformance-test preservation | **Profile-preserved** (`SG-Profile-004` delegated; no verdict fabricated) |
-| iiRDS/H and AAS Handover Documentation projections | **Template only** — [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) |
-| Signed provenance manifest (NISO TRACE MPP / C2PA-style) | **Not implemented** — [selagraph-rs#151](https://github.com/selagraph/selagraph-rs/issues/151); Extension 7 chain anchor works today |
-| Kit model in the registry | **Proposed** — [selagraph-models#4](https://github.com/selagraph/selagraph-models/issues/4) |
-| Conformance cases in the suite | **Proposed** — [../shared/validation-plan.md](../shared/validation-plan.md) |
+| iiRDS/H and AAS Handover Documentation projections | **Engine 0.0.21 generic adapter targets** (`iirds`, `aas-json`) run deterministically on the example; the kit mapping templates remain plans and content fidelity is not measured |
+| Signed provenance manifest (NISO TRACE MPP / C2PA-style) | **Engine 0.0.21 `provenance create` / `verify`** available; unsigned smoke only, no signed manifest claimed; Extension 7 chain anchor works today |
+| Kit model in the registry | **Proposed** — not in the released suite registry at `1d69270`; imported by path |
+| Conformance cases in the suite | **Proposed** — 29 kit cases pass in a scratch mini-suite on 0.0.21; not in the 527-case suite ([../shared/validation-plan.md](../shared/validation-plan.md)) |
 
 ## Honest boundaries
 

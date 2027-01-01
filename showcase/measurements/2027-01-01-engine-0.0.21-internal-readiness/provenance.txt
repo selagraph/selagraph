@@ -1,0 +1,31 @@
+Engine 0.0.21 provenance create/verify smoke (unsigned; no signing key)
+
+Command 1:
+    selagraph provenance create compliance-kits/battery-passport-2023-1542/example.sel \
+        --target jsonld \
+        --out /tmp/gtm-evidence/prov-battery.jsonld \
+        --manifest /tmp/gtm-evidence/prov-battery.manifest.json
+Exit: 0
+Manifest sha256: 23cfd3db345aa0757c07cacbfe52861ba760996983f629fdb235792b3c7ca55b
+Projection sha256: 9b22bbdc09d0e048b65f0fe4aea6adf7ce69319e991772a027888b2643a35df8
+
+Command 2:
+    selagraph provenance verify /tmp/gtm-evidence/prov-battery.manifest.json \
+        --projection /tmp/gtm-evidence/prov-battery.jsonld \
+        --document compliance-kits/battery-passport-2023-1542/example.sel
+Exit: 0
+
+Verifier output (trimmed to the result fields):
+{
+  "valid": true,
+  "signature_verified": null,
+  "checks": [
+    {"name": "manifest_shape", "ok": true, "detail": "selagraph.provenance.manifest 1.0"},
+    {"name": "projection_hash", "ok": true, "detail": "sha3-256:e292e564eb6ec6ee4169371833598361f0ee020469a2e5ad7ee0da8daa0de450"},
+    {"name": "source_hash", "ok": true, "detail": "sha3-256:08da91d2c1f2f82227c45b5efa8e001227190de550a88b5ef4b2d911ffb519eb"},
+    {"name": "signature_present", "ok": true, "detail": "the manifest is unsigned"}
+  ]
+}
+
+No signing key was supplied; signature_verified is null by design. This is a
+capability smoke, not a signed provenance claim.

@@ -35,10 +35,10 @@ force governs. Status vocabulary: [../README.md](../README.md#shared-status-voca
 | Requirement | Artifact | Status |
 |---|---|---|
 | Executable obligations delegated to Primmel | `obligations.sel`; `SG-Profile-004` | Profile-preserved |
-| Provenance / authenticity | Extension 7 `security.chain-anchor`; [../shared/provenance.md](../shared/provenance.md) | Runs today (anchor, protect, verify-chain); signed manifest pending [selagraph-rs#151](https://github.com/selagraph/selagraph-rs/issues/151) |
-| AAS / iiRDS projection | none prescribed by Annex II; optional iiRDS through the Machinery/Battery templates | Template only — [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) |
-| Conformance cases | `cases.proposed.yaml`; [../shared/validation-plan.md](../shared/validation-plan.md) | Proposed |
-| Kit model in the registry | proposed module `cra` | Proposed — [selagraph-models#4](https://github.com/selagraph/selagraph-models/issues/4) |
+| Provenance / authenticity | Extension 7 `security.chain-anchor`; [../shared/provenance.md](../shared/provenance.md) | Runs today (anchor, protect, verify-chain); engine 0.0.21 `provenance create`/`verify` available (unsigned smoke only, no signed manifest claimed) |
+| AAS / iiRDS projection | none prescribed by Annex II; optional iiRDS through the Machinery/Battery templates | Engine 0.0.21 generic `iirds`/`aas-json` targets run; templates remain plans, fidelity unmeasured |
+| Conformance cases | `cases.proposed.yaml`; [../shared/validation-plan.md](../shared/validation-plan.md) | Proposed — 29 cases pass in a scratch mini-suite on 0.0.21; not in the 527-case suite |
+| Kit model in the registry | proposed module `cra` | Proposed — not in the released suite registry at `1d69270` |
 
 ## Owner decisions
 

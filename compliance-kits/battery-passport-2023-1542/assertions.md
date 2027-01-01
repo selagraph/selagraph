@@ -71,8 +71,7 @@ available).
   format. The Commission guidance notes the carbon-footprint label is not
   filled or displayed as of 18 February 2027.
 - The DPP registry protocol, eIDAS credential, resolver and access-control
-  enforcement are part of the DPP adapter / registry integration
-  ([selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149)),
+  enforcement are outside engine 0.0.21 (there is no `dpp` payload target),
   not this kit.
 - Economic-operator duties, conformity assessment and market surveillance
   procedure are outside the model.

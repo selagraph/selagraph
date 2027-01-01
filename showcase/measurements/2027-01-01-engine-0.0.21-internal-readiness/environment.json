@@ -1,0 +1,31 @@
+{
+  "kind": "internal-readiness-smoke",
+  "date_utc": "2027-01-01T06:41:26Z",
+  "repository": "selagraph/selagraph",
+  "checkout_commit": "49c87613973b3f559e178612311d6ad03c6a1950",
+  "protocol": "showcase/measurement-protocol.md",
+  "engine": {
+    "version": "selagraph 0.0.21",
+    "binary": "/private/tmp/sg-cli-0.0.21/selagraph",
+    "binary_sha256": "0aa30b5550a1d512a3d2904a3fd5f70f9c634ccd4006f025c086186580a9b508",
+    "release_tag": "selagraph-v0.0.21",
+    "release_commit": "65a222d9a9daecdaa70338d6bab5c09ee41b52a6"
+  },
+  "platform": {
+    "os": "macOS 14.1.1 (Darwin 23.1.0, arm64)",
+    "cpu": "Apple M1 Max",
+    "ram_bytes": 68719476736
+  },
+  "suite": {
+    "repository": "selagraph/testsuite",
+    "commit": "1d69270dc4437fdc180a4d8fcee6c7911d780741",
+    "cases": 527,
+    "samples": 25,
+    "interchange_fixtures": 12,
+    "validator": "527 cases, 25 samples, 12 interchange fixtures, 0 problems"
+  },
+  "not_a_benchmark": true,
+  "not_a_partner_result": true,
+  "no_external_action": true,
+  "owner_gate": "Internal repository evidence only. Publication, partner use and any external claim require owner approval recorded under programs/decisions/."
+}

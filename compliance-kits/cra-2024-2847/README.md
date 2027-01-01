@@ -15,7 +15,7 @@ aid, not legal advice; the regulation text in force governs.
 | File | Purpose |
 |---|---|
 | [model.selm](model.selm) | Canonical LML model: `UserInformation`, `Instruction`, `InstructionTopic` enum and the `cra` profile declaring `html`, `pdf`, `json`, `jsonld` projections. |
-| [example.sel](example.sel) | A filled Annex II user-information document with all six instruction topics and assertions. Checks clean on engine 0.0.19. |
+| [example.sel](example.sel) | A filled Annex II user-information document with all six instruction topics and assertions. Checks clean on engines 0.0.19 and 0.0.21. |
 | [obligations.sel](obligations.sel) | Annex II and Article 13 requirements, a limit and a conformance-test as `primmel.*` profile instances: preserved and delegated (`SG-Profile-004`). |
 | [assertions.md](assertions.md) | The assertion catalogue (model constraints and document assertions) and seeded errors. |
 | [checklist.md](checklist.md) | Requirement → Annex II point → model slot/assertion → projection → proposed case → status. |
@@ -27,13 +27,13 @@ aid, not legal advice; the regulation text in force governs.
 
 | Capability | Status |
 |---|---|
-| Model fill-in validation (`model.selm` + `example.sel`, assertions) | **Runs today** on engine 0.0.19 |
-| JSON-LD / JSON / HTML / PDF projections | **Runs today** |
+| Model fill-in validation (`model.selm` + `example.sel`, assertions) | **Runs today** on engine 0.0.21 |
+| JSON-LD / JSON / HTML / PDF projections | **Runs today** on engine 0.0.21 (deterministic across two runs; no emitted loss lines) |
 | Primmel requirement/limit/conformance-test preservation | **Profile-preserved** (`SG-Profile-004` delegated; no verdict fabricated) |
 | SBOM generation | **Out of scope** — `sbom-location` records a URL; the SBOM is CycloneDX 1.7 / SPDX 3.0.1 |
-| Signed provenance manifest (NISO TRACE MPP / C2PA-style) | **Not implemented** — [selagraph-rs#151](https://github.com/selagraph/selagraph-rs/issues/151); Extension 7 chain anchor works today |
-| Kit model in the registry | **Proposed** — [selagraph-models#4](https://github.com/selagraph/selagraph-models/issues/4) |
-| Conformance cases in the suite | **Proposed** — [../shared/validation-plan.md](../shared/validation-plan.md) |
+| Signed provenance manifest (NISO TRACE MPP / C2PA-style) | **Engine 0.0.21 `provenance create` / `verify`** available; unsigned smoke only, no signed manifest claimed; Extension 7 chain anchor works today |
+| Kit model in the registry | **Proposed** — not in the released suite registry at `1d69270`; imported by path |
+| Conformance cases in the suite | **Proposed** — 29 kit cases pass in a scratch mini-suite on 0.0.21; not in the 527-case suite ([../shared/validation-plan.md](../shared/validation-plan.md)) |
 
 ## Honest boundaries
 

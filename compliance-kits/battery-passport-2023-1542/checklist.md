@@ -54,8 +54,8 @@ force governs. Status vocabulary: [../README.md](../README.md#shared-status-voca
 | DPP-41 | Annex XIII point 3 | Test reports for notified bodies, market surveillance and the Commission | not modelled as a data point | — | — | Proposed — add a `dpp.test-report` class with owner/spec review |
 | DPP-42 | Annex XIII point 4 | Individual-battery data: performance/durability (Art. 10(1)), state of health (Art. 14), status, use data, state of charge | `individual-data` → `dpp.individual-battery-data`; `performance-durability`, `state-of-health`, `status`, `use-data`, `access`; A-DPP-10, A-DPP-11 | JSON-LD (runs today) | 001, 006 | Runs today |
 | DPP-43 | Annex XIII point 4 | Battery status: original, repurposed, re-used, remanufactured, waste | `status` enum `BatteryStatus`; C-DPP-04 | JSON-LD (runs today) | 006 | Runs today |
-| DPP-44 | IDTA 02099-1, IDTA 02004 | AAS handover / DPP metadata alignment (`DppMetadata` fields: `digitalProductPassportId`, `uniqueProductIdentifier`, `granularity`, `dppSchemaVersion`, `dppStatus`, `contentSpecificationIds`; `HandoverDocumentation` documents) | [projections.md](projections.md), `templates/aas-mapping.yaml` | Template only — [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) | — | Template only |
-| DPP-45 | IEC 63485 / iiRDS-H | Handover content package (iiRDS `iirds:Document` / `Topic`) | `templates/iirds-mapping.yaml` | Template only — [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) | — | Template only |
+| DPP-44 | IDTA 02099-1, IDTA 02004 | AAS handover / DPP metadata alignment (`DppMetadata` fields: `digitalProductPassportId`, `uniqueProductIdentifier`, `granularity`, `dppSchemaVersion`, `dppStatus`, `contentSpecificationIds`; `HandoverDocumentation` documents) | [projections.md](projections.md), `templates/aas-mapping.yaml` | Engine 0.0.21 `aas-json` target runs; template remains a plan, fidelity unmeasured | — | Adapter target; fidelity unmeasured |
+| DPP-45 | IEC 63485 / iiRDS-H | Handover content package (iiRDS `iirds:Document` / `Topic`) | `templates/iirds-mapping.yaml` | Engine 0.0.21 `iirds` target runs; template remains a plan, fidelity unmeasured | — | Adapter target; fidelity unmeasured |
 | DPP-46 | EN 18216, 18219–18223, 18239, 18246 | Harmonised DPP standards (data model, registry, identifiers, interoperability) | Mapping references in [projections.md](projections.md) | Template only | — | Proposed — pin the standards in the DPP adapter |
 
 ## Cross-cutting
@@ -63,10 +63,10 @@ force governs. Status vocabulary: [../README.md](../README.md#shared-status-voca
 | Requirement | Artifact | Status |
 |---|---|---|
 | Executable obligations delegated to Primmel | `obligations.sel`; `SG-Profile-004` | Profile-preserved |
-| Provenance / authenticity | Extension 7 `security.chain-anchor`; access tiers via `security.protected` and capabilities; [../shared/provenance.md](../shared/provenance.md) | Runs today (anchor, protect, verify-chain); eIDAS/registry credential pending |
-| AAS / iiRDS / DPP payload | [projections.md](projections.md), `templates/*.yaml` | Template only — [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) |
-| Conformance cases | `cases.proposed.yaml`; [../shared/validation-plan.md](../shared/validation-plan.md) | Proposed |
-| Kit model in the registry | proposed module `dpp` | Proposed — [selagraph-models#4](https://github.com/selagraph/selagraph-models/issues/4) |
+| Provenance / authenticity | Extension 7 `security.chain-anchor`; access tiers via `security.protected` and capabilities; [../shared/provenance.md](../shared/provenance.md) | Runs today (anchor, protect, verify-chain); engine 0.0.21 `provenance create`/`verify` available (unsigned smoke only); eIDAS/registry credential pending |
+| AAS / iiRDS / DPP payload | [projections.md](projections.md), `templates/*.yaml` | Engine 0.0.21 generic `aas-json` and `iirds` targets run; templates remain plans, fidelity unmeasured; no `dpp` payload target |
+| Conformance cases | `cases.proposed.yaml`; [../shared/validation-plan.md](../shared/validation-plan.md) | Proposed — 29 cases pass in a scratch mini-suite on 0.0.21; not in the 527-case suite |
+| Kit model in the registry | proposed module `dpp` | Proposed — not in the released suite registry at `1d69270` |
 
 ## Owner decisions
 

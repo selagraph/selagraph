@@ -1,0 +1,7 @@
+No `loss:` lines were printed on stderr for any of the 48 projection runs
+(3 kits x 8 targets x 2 runs): stderr_bytes = 0 and loss_lines = 0 in runs.csv.
+
+This is an absence of emitted loss diagnostics for these kit example documents
+on engine 0.0.21. It is not a loss/equivalence measurement of the kit-specific
+mapping templates (which remain plans) and not a claim about rice.sel or any
+partner corpus.

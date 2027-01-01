@@ -5,7 +5,7 @@ source_model: cra
 namespace: "https://www.selagraph.org/ns/cra#"
 target: null
 notes:
-  - "CRA Annex II does not prescribe iiRDS, AAS or a DPP payload; HTML and PDF renderings and JSON-LD data are served by engine 0.0.19 today."
+  - "CRA Annex II does not prescribe iiRDS, AAS or a DPP payload; HTML, PDF and JSON-LD are served by engine 0.0.21 today, and generic iirds/aas-json targets run on the example (fidelity unmeasured)."
   - "The SBOM (CycloneDX 1.7 or SPDX 3.0.1) is a manufacturer artefact; sbom-location only records where the user can access it."
 items:
   - point: "1"

@@ -1,6 +1,6 @@
 # Projection template: Asset Administration Shell handover documentation
 # (IDTA 02004) for the Machinery kit.
-# TEMPLATE ONLY — not a runnable engine target.
+# TEMPLATE ONLY — mapping plan; engine 0.0.21 has a generic `aas-json` target whose fidelity to this template is unmeasured.
 # Adapter: https://github.com/selagraph/selagraph-rs/issues/149
 status: template-only
 adapter: https://github.com/selagraph/selagraph-rs/issues/149
@@ -8,7 +8,7 @@ source_model: machinery
 namespace: "https://www.selagraph.org/ns/machinery#"
 target: aas
 notes:
-  - "No aas target exists in engine 0.0.19; project --target aas reports SG-Unresolved-006."
+  - "Engine 0.0.21 provides a generic `aas-json` target (target name `aas-json`, not `aas`) that runs on example.sel; this IDTA mapping template remains a plan and content fidelity is not measured."
   - "IDTA 02004-1-2 (v1.2) and IDTA 02004-2.0 (v2.0) differ: v1.2 models Documents as a SubmodelElementCollection, v2.0 as a SubmodelElementList. Pin the version."
   - "semanticId values must be read from the published IDTA package; the placeholders below are deliberately not invented IRDIs."
 template:

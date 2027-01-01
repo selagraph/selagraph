@@ -2,8 +2,11 @@
 
 Regulated documentation must be authentic, attributable and tamper-evident.
 Extension 7 (the security layer) is the graph-native mechanism the kits use;
-the NISO TRACE / C2PA-style provenance manifest is a separate, not-yet-merged
-capability. This file states the boundary.
+engine 0.0.21 adds `provenance create` / `verify` for content provenance
+manifests aligned with the NISO TRACE Minimum Provenance Payload and
+C2PA-style credentials ([selagraph/selagraph-rs#151](https://github.com/selagraph/selagraph-rs/issues/151),
+merged in 0.0.21). The kits' checklists do not yet exercise it; this file
+states the boundary.
 
 ## What is merged today
 
@@ -18,10 +21,20 @@ capability. This file states the boundary.
   Evaluation options: `view` (`full`, `protected`, `sanitized`),
   `capabilities`, `keys`, `now`; the content store is a host option.
 - **The CLI verbs.** `selagraph protect` and `selagraph verify-chain` are in
-  the 0.0.19 verb set. A chain anchor records that a payload had a given hash
+  the 0.0.19+ verb set. A chain anchor records that a payload had a given hash
   at a given time, signed by a given signer; `verify-chain` verifies parents,
   signer, payload hash, signature and monotonic timestamps, and a failed
   verification is `SG-Security-007`.
+- **Content provenance manifests (engine 0.0.21).** `selagraph provenance
+  create <file> --target <t> --out <projection> --manifest <file>` writes a
+  `selagraph.provenance.manifest` 1.0 manifest (source PID/hash, projection
+  hash, engine version, NISO TRACE / C2PA compatibility mapping); `selagraph
+  provenance verify <manifest> --projection <file> --document <file>` checks
+  the shape and hashes and reports `{valid, signature_verified, checks}`.
+  Unsigned smoke on the battery kit `example.sel` (`--target jsonld`) exits 0
+  with `valid: true`, `signature_verified: null` (no signing key supplied):
+  [../../programs/readiness-evidence.md](../../programs/readiness-evidence.md)
+  §6.
 - **Pure-Rust Extension 7 cryptography for the WebAssembly build**
   ([selagraph/selagraph-rs#139](https://github.com/selagraph/selagraph-rs/pull/139));
   the native protection pipeline delegates cryptography to enprot
@@ -30,18 +43,19 @@ capability. This file states the boundary.
   classification levels, a `security.protected` block with recipients and an
   algorithm, and a `security.chain-anchor`.
 
-## What is not merged
+## What is not claimed here
 
-- **Signed provenance manifests aligned with the NISO TRACE Minimum Provenance
-  Payload and C2PA-style credentials** — [selagraph/selagraph-rs#151](https://github.com/selagraph/selagraph-rs/issues/151),
-  open. The kit does not claim to emit one. A chain anchor is not a C2PA
-  credential and is not an eIDAS qualified electronic signature.
+- **No signed manifest, credential or signing key is produced or verified
+  here.** The provenance smoke is unsigned (`signature_verified: null`); the
+  kit examples do not yet carry a provenance manifest or a signed chain
+  anchor. A chain anchor is not a C2PA credential and is not an eIDAS
+  qualified electronic signature.
 - **Key management, HSM integration, certificate enrolment and timestamp
   authority services** — host/owner responsibilities, outside the engine.
 - **Mapping a kit document to the DPP registry's eIDAS credentials** (the
   battery passport requires an authenticated access tier model) — the DPP
-  registry integration belongs to the pending DPP adapter
-  ([selagraph/selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149)).
+  registry integration is outside the engine target set (no `dpp` payload
+  target in engine 0.0.21).
 
 ## How a kit uses the overlay
 

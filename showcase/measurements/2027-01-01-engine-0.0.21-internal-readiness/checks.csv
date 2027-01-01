@@ -1,0 +1,7 @@
+kit,document,command,exit,diagnostic_code,diagnostics,matrix_rows,note
+machinery-2023-1230,example.sel,check,0,,0,12,clean on engine 0.0.21
+machinery-2023-1230,obligations.sel,check,1,SG-Profile-004,6,0,preserved and delegated to the external evaluator by design
+battery-passport-2023-1542,example.sel,check,0,,0,16,clean on engine 0.0.21
+battery-passport-2023-1542,obligations.sel,check,1,SG-Profile-004,6,0,preserved and delegated to the external evaluator by design
+cra-2024-2847,example.sel,check,0,,0,8,clean on engine 0.0.21
+cra-2024-2847,obligations.sel,check,1,SG-Profile-004,7,0,preserved and delegated to the external evaluator by design

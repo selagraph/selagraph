@@ -13,8 +13,11 @@
 
 CRA Annex II does not prescribe iiRDS, AAS or a DPP payload. If a
 manufacturer delivers the same content through iiRDS/H or an AAS handover
-package, the Machinery/Battery kit templates apply; they are **template only**
-pending [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149).
+package, the Machinery/Battery kit templates apply; engine 0.0.21 provides
+generic `iirds` and `aas-json` targets that run deterministically on the
+example, but the templates remain mapping plans and content fidelity is not
+measured (see
+[../../programs/readiness-evidence.md](../../programs/readiness-evidence.md)).
 
 ## Running the projections today
 

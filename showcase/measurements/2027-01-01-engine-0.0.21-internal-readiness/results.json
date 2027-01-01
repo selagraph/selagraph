@@ -1,0 +1,251 @@
+{
+  "kind": "internal-readiness-smoke",
+  "date": "2027-01-01",
+  "engine": "selagraph 0.0.21",
+  "engine_binary_sha256": "0aa30b5550a1d512a3d2904a3fd5f70f9c634ccd4006f025c086186580a9b508",
+  "suite_commit": "1d69270dc4437fdc180a4d8fcee6c7911d780741",
+  "not_a_benchmark": true,
+  "not_a_partner_result": true,
+  "not_published": true,
+  "checks": {
+    "example_clean": {
+      "machinery-2023-1230": true,
+      "battery-passport-2023-1542": true,
+      "cra-2024-2847": true
+    },
+    "obligations_profile_004": {
+      "machinery-2023-1230": 6,
+      "battery-passport-2023-1542": 6,
+      "cra-2024-2847": 7
+    },
+    "matrix_rows": {
+      "machinery-2023-1230": 12,
+      "battery-passport-2023-1542": 16,
+      "cra-2024-2847": 8
+    },
+    "runs_csv": "runs.csv"
+  },
+  "projections": {
+    "kits": 3,
+    "targets_per_kit": 8,
+    "runs": 48,
+    "failures": 0,
+    "hash_pairs_identical": 24,
+    "hash_pairs_total": 24,
+    "loss_lines": 0,
+    "stderr_bytes": 0,
+    "targets": {
+      "machinery-2023-1230": {
+        "html": {
+          "bytes": 12017,
+          "sha256": "a3a87fbb89d51c0cea22299d93f935df351cc56d107379b0f35f69e6a90c4560",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "pdf": {
+          "bytes": 9111,
+          "sha256": "971fa1ef8a92b8fa884fbfb7d348c6936307a0ff678155d43d8c5c1a469e972f",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "json": {
+          "bytes": 6960,
+          "sha256": "c9ba9253f4e5d61e9ae3e2b8a698d4ba9291770ee2662c8f6476911585849f55",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "jsonld": {
+          "bytes": 7079,
+          "sha256": "a601031e9475aaf2fa7f4e50ab1d2fcf36a1fe559557a5be01087069302e2855",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "niso-sts": {
+          "bytes": 2143,
+          "sha256": "ae21bc35b15a86f77cd8441ba276e9a76312acd0aa20be208b45012659c3fef7",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "jats": {
+          "bytes": 2252,
+          "sha256": "5cecff33a5807536f90b5d1de7f753da7ce380af526ee632443bc8ed1119f4f8",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "iirds": {
+          "bytes": 635,
+          "sha256": "9d8d2d131398a262668980c497ffbca4da0caf54ffa8d0a5ce73590b09ff9ba3",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "aas-json": {
+          "bytes": 10455,
+          "sha256": "1f9c3dea2a3e868e6ee1fab8a79869e4a4ccf31cf30aa0ab405a9a41edce0e23",
+          "exit": 0,
+          "deterministic_two_runs": true
+        }
+      },
+      "battery-passport-2023-1542": {
+        "html": {
+          "bytes": 6324,
+          "sha256": "55fd2a2a28e8b831205c17aac7e9610deafc6da0e9164145b1cba9bd76fe7850",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "pdf": {
+          "bytes": 6301,
+          "sha256": "675b016f60d55f3870f788012b7f356c498e70296325d9c5f237a77fc1c51920",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "json": {
+          "bytes": 3568,
+          "sha256": "00176424500c24cfb23461e232eac1ce1fba16feb66f35180a1d136b81252f11",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "jsonld": {
+          "bytes": 3646,
+          "sha256": "bd247de6a230f6ae89ed46071b851aaee86880c578c4a53739b1ce8f1aef3edb",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "niso-sts": {
+          "bytes": 1258,
+          "sha256": "a19b9f42502ea326485177bcb2391150a3676a3ecb59750b7e2d3fa25ff9c313",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "jats": {
+          "bytes": 1367,
+          "sha256": "bad3ed1710a6c84841aab44d9a2bddb15fa170640f85898697702c0b3b42fd03",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "iirds": {
+          "bytes": 635,
+          "sha256": "9d8d2d131398a262668980c497ffbca4da0caf54ffa8d0a5ce73590b09ff9ba3",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "aas-json": {
+          "bytes": 6474,
+          "sha256": "b90c4b50493b72f81de1b4cc170c67ae19ba921febd30fb17c33382792a6ef81",
+          "exit": 0,
+          "deterministic_two_runs": true
+        }
+      },
+      "cra-2024-2847": {
+        "html": {
+          "bytes": 8238,
+          "sha256": "37831c762b0449aa36c5a470bd2fd445837734e7541174c714546b0efe9cc6d7",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "pdf": {
+          "bytes": 8640,
+          "sha256": "5144657e654f41e8b4c29837a884600d79575b278b4c97be001ed17af0b9026d",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "json": {
+          "bytes": 4956,
+          "sha256": "2fa3275168685df710eecea8f048695f52b3e9fa697f7ba7a2d068a032c2e18b",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "jsonld": {
+          "bytes": 5046,
+          "sha256": "88fd0110be684a83b93ebc3524f6362de11bb74a5617b61365b3acb423f2364d",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "niso-sts": {
+          "bytes": 1894,
+          "sha256": "dd731709b977cc0ab0ad93a35d99c6d9dd88b384c9ef8d897a8484cd345d8a1a",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "jats": {
+          "bytes": 2003,
+          "sha256": "e29e640e1700c5a282effaced1aa79fd92c9c16416ccb18d910914b70de3d364",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "iirds": {
+          "bytes": 635,
+          "sha256": "9d8d2d131398a262668980c497ffbca4da0caf54ffa8d0a5ce73590b09ff9ba3",
+          "exit": 0,
+          "deterministic_two_runs": true
+        },
+        "aas-json": {
+          "bytes": 9747,
+          "sha256": "7b84c6b459817c1e84c86741694b3555be7816de2f710c54544389d99e9e599f",
+          "exit": 0,
+          "deterministic_two_runs": true
+        }
+      }
+    }
+  },
+  "conformance_suite": {
+    "validator": "527 cases, 25 samples, 12 interchange fixtures, 0 problems",
+    "classes": {
+      "reader": {
+        "failed": 0,
+        "passed": 25
+      },
+      "evaluator": {
+        "failed": 0,
+        "passed": 49
+      },
+      "validator": {
+        "failed": 0,
+        "passed": 114
+      },
+      "projector": {
+        "failed": 0,
+        "passed": 151
+      },
+      "engine": {
+        "failed": 0,
+        "passed": 527
+      }
+    }
+  },
+  "proposed_compliance_cases": {
+    "cases": 29,
+    "failed": 0,
+    "passed": 29,
+    "note": "scratch mini-suite on engine 0.0.21; not in selagraph/testsuite; validator not run on the mini-suite (clause traceability gate)"
+  },
+  "seeded_errors": {
+    "seeds": 4,
+    "expected_code_matched": 4,
+    "details": "seeded-errors.csv"
+  },
+  "provenance_smoke": {
+    "create_exit": 0,
+    "verify_exit": 0,
+    "valid": true,
+    "signature_verified": null,
+    "details": "provenance.txt"
+  },
+  "gaps": [
+    "kit models are imported by path; they are not in the released suite registry at commit 1d69270",
+    "the 29 proposed compliance cases are not in the 527-case suite; traceability clauses are a testsuite change",
+    "the released suite registry has no math model; selagraph check samples/rice.sel with that registry reports SG-Model-001 for math",
+    "generic adapter targets run deterministically on kit examples, but kit-specific mapping fidelity (iiRDS/AAS/DPP/standards XML) is not measured; there is no DPP payload target",
+    "no partner corpus, baseline, consent, NDA, legal review or owner approval exists"
+  ],
+  "owner_gated": [
+    "partner contact",
+    "scope note sharing",
+    "case study publication",
+    "standards-body liaison",
+    "conference or analyst submission",
+    "community post",
+    "kit model registry publication",
+    "legal review",
+    "any external claim"
+  ]
+}

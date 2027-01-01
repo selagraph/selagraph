@@ -1,5 +1,11 @@
 # Battery passport kit — projections and templates
 
+Engine 0.0.21 update: the engine provides generic interoperability targets
+`iirds` and `aas-json`; both run deterministically on `example.sel` (exit 0,
+no emitted `loss:` lines) but the kit-specific mapping templates below remain
+plans and content fidelity is not measured. There is no `dpp` payload target.
+See [../../programs/readiness-evidence.md](../../programs/readiness-evidence.md).
+
 ## Target status
 
 | Content | Target | Projection | Status |
@@ -7,13 +13,15 @@
 | Battery passport model data, individual data, dismantling information | `jsonld` | JSON-LD projection (Extension 3) with the `dpp:` context | **Runs today** — `selagraph project example.sel --target jsonld` |
 | Battery passport data as JSON | `json` | flattening target | **Runs today** |
 | Human-readable passport sheet | `html`, `pdf` | document presentation projections | **Runs today** |
-| AAS Digital Product Passport metadata / Handover Documentation | `aas` (proposed) | template — `templates/aas-mapping.yaml` | **Template only** — [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) |
-| iiRDS / iiRDS-H handover package | `iirds` (proposed) | template — `templates/iirds-mapping.yaml` | **Template only** — [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) |
-| Annex XIII data-point payload | `dpp` (proposed) | template — `templates/dpp-mapping.yaml` | **Template only** — no DPP target in engine 0.0.19 |
+| AAS Digital Product Passport metadata / Handover Documentation | `aas-json` | generic adapter target (`project --target aas-json`) + template — `templates/aas-mapping.yaml` | **Engine 0.0.21 target runs**; kit mapping template is a plan, fidelity unmeasured |
+| iiRDS / iiRDS-H handover package | `iirds` | generic adapter target (`project --target iirds`) + template — `templates/iirds-mapping.yaml` | **Engine 0.0.21 target runs**; kit mapping template is a plan, fidelity unmeasured |
+| Annex XIII data-point payload | `dpp` (proposed) | template — `templates/dpp-mapping.yaml` | **Template only** — no DPP payload target in engine 0.0.21 |
 
-`selagraph project example.sel --target aas`, `--target iirds` and
-`--target dpp` report `SG-Unresolved-006` on engine 0.0.19. The templates are
-mapping plans for the adapter work, not runnable projections.
+On engine 0.0.19 `selagraph project example.sel --target aas`, `--target
+iirds` and `--target dpp` reported `SG-Unresolved-006`. Engine 0.0.21 provides
+`iirds` and `aas-json` (generic adapters; the target name is `aas-json`, not
+`aas`); there is no `dpp` target. The templates are mapping plans and content
+fidelity is not measured.
 
 ## Running the projections today
 
