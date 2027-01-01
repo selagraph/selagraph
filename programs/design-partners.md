@@ -6,6 +6,17 @@ Every name, partner and number below is a placeholder or a target, not a
 result. Any contact with a prospective partner requires the owner's prior
 approval and the draft text shown to the owner first.
 
+The executable preparation for this programme is in
+[target-profiles.md](target-profiles.md) (profiles and qualification),
+[target-list.md](target-list.md) (empty owner-approved register),
+[outreach-templates.md](outreach-templates.md) (drafts, none sent),
+[partner-kit/README.md](partner-kit/README.md) (onboarding package),
+[owner-approval-checklist.md](owner-approval-checklist.md),
+[decisions/README.md](decisions/README.md) (empty decision register),
+[readiness-evidence.md](readiness-evidence.md) (engine 0.0.21 internal checks)
+and [status-tracker.md](status-tracker.md) (prepared vs owner-approved vs
+executed — all external items unexecuted).
+
 Implements the proposal side of
 [selagraph/selagraph#35](https://github.com/selagraph/selagraph/issues/35) and
 [ROADMAP-2027 §4.5](../ROADMAP-2027.md#45-proof-distribution-community-education-and-analyst-relations).

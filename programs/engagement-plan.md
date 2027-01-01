@@ -7,6 +7,13 @@ external action requires the owner's prior approval, with the exact text
 shown to the owner first. No third-party repository is contacted or filed
 against; Discussions forums are for the human owner only.
 
+Draft outreach templates are in [outreach-templates.md](outreach-templates.md)
+(none sent). The owner-approved target and engagement register is
+[target-list.md](target-list.md) (empty); approvals are recorded in
+[decisions/](decisions/README.md); the state of every workstream is in
+[status-tracker.md](status-tracker.md) (no owner-approved or executed external
+actions).
+
 Part of [selagraph/selagraph#36](https://github.com/selagraph/selagraph/issues/36)
 and [ROADMAP-2027 §4.4](../ROADMAP-2027.md#44-standards-governance-and-owner-approved-outreach).
 
@@ -30,9 +37,9 @@ and [ROADMAP-2027 §4.4](../ROADMAP-2027.md#44-standards-governance-and-owner-ap
 | Standards bodies / committees (ISO/IEC TC, CEN/CENELEC, NSBs) | Standards-as-code, ISO SMART, OSD | "Selagraph is the model layer above NISO STS / OSD, not a rival: one model-driven source, validated by assertion, projecting to NISO STS, HTML, PDF and JSON-LD." | [../showcase/standards-alignment.md](../showcase/standards-alignment.md), the `rice.sel` case-study plan |
 | Regulated manufacturers / documentation teams | 2027 deadlines (Machinery, Battery passport, CRA), governed structured content, digital instructions | "Write product information once as a model graph; project compliant instructions and DPP/iiRDS/AAS-ready data from the same source." | [../compliance-kits/README.md](../compliance-kits/README.md), kit checklists and examples |
 | Knowledge / agent platform teams | AI Context Platforms, semantic layer, governed context | "Agent context is a typed, validated graph, not a pile of chunks." | planned retrieval benchmark (P3 partner programme); graph vs chunks method |
-| Technical and standards publishers | SMART content, accessibility, NISO TRACE provenance | "One source, deterministic multi-format output, with assertions and provenance." | roadmap §2.3 matrix; provenance work [selagraph-rs#151](https://github.com/selagraph/selagraph-rs/issues/151) |
+| Technical and standards publishers | SMART content, accessibility, NISO TRACE provenance | "One source, deterministic multi-format output, with assertions and provenance." | roadmap §2.3 matrix; provenance `provenance create`/`verify` in engine 0.0.21 ([selagraph-rs#151](https://github.com/selagraph/selagraph-rs/issues/151) merged) |
 | Terminology / semantic-layer teams | Concept modelling, SKOS, IEC 81346/81355 | "Terminology as typed concepts with designations, definitions and sources." | model library (glossarist, relaton, pubid, unitsml) |
-| Analysts (AI context, CCMS, content technology) | AI Context Platforms, CCMS as AI infrastructure | Brief on the category and the evidence — benchmark and partner data only, never claims without artefacts. | roadmap §1–2; benchmark [selagraph-rs#153](https://github.com/selagraph/selagraph-rs/issues/153) when it exists |
+| Analysts (AI context, CCMS, content technology) | AI Context Platforms, CCMS as AI infrastructure | Brief on the category and the evidence — benchmark and partner data only, never claims without artefacts. | roadmap §1–2; engine 0.0.21 benchmark report ([selagraph-rs#153](https://github.com/selagraph/selagraph-rs/issues/153) merged); partner data only when it exists |
 | Community / contributors / implementers | Open specification, conformance suite, RFC process | "Open spec, one conformance suite, a real RFC process; help build it." | G1–G6 guides, testsuite, governance proposal |
 | Open-standards and interoperability groups | NISO STS/JATS, DITA, S1000D, iiRDS, AAS, LinkML/SHACL | Interoperability first: import/export with fidelity reports, no forced migration. | [../showcase/standards-alignment.md](../showcase/standards-alignment.md); [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) |
 
@@ -58,7 +65,7 @@ and [ROADMAP-2027 §4.4](../ROADMAP-2027.md#44-standards-governance-and-owner-ap
 | iiRDS Consortium / tcworld / tekom | technical communication | iiRDS/H and IEC 63485 handover from the same source | machinery/battery iiRDS templates; kit | Proposal — owner approval |
 | LinkML Symposium | modelling/schema community | import/export, SHACL/OWL, formal conformance | model library; LinkML adapter issue | Proposal — owner approval |
 | NISO Plus | standards publishers, libraries | NISO STS, JATS, TRACE provenance | alignment statement; provenance work #151 | Proposal — owner approval |
-| W3C Data Shapes / RDF / JSON-LD WG | linked-data community | SHACL 1.2 / JSON-LD 1.2 export | JSON-LD projection runs today; SHACL/OWL pending #149 | Proposal — no WG filing |
+| W3C Data Shapes / RDF / JSON-LD WG | linked-data community | SHACL 1.2 / JSON-LD 1.2 export | JSON-LD projection runs today; `shacl`/`owl` targets in engine 0.0.21 (fidelity unmeasured) | Proposal — no WG filing |
 | AI-context / CCMS analyst tracks | analysts, CCMS buyers | AI context platforms, CCMS as AI infrastructure | benchmarks + design-partner results when they exist | Proposal — owner approval |
 | Community channels (site blog, GitHub releases, monthly call) | contributors, adopters | open spec, suite, RFC, good-first issues | docs G1–G6; governance; seal proposal | Proposal — owner approval for posts; monthly call TBD |
 
@@ -100,7 +107,8 @@ Every external action follows this path, without exception:
 | — | — | — | — | *no external actions taken* |
 
 The log stays empty until an approved action happens; no entry is ever
-fabricated.
+fabricated. The venue/action register in [target-list.md](target-list.md) §2–3
+mirrors this log (all rows: not approved, not executed).
 
 ## 5. Quarterly plan (aligned to the roadmap §4.7)
 
