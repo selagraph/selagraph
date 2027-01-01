@@ -1,0 +1,42 @@
+use primmel
+
+{
+type: primmel.requirement
+id: req-mach-10-7-digital
+statement: "Where instructions for use are provided in digital format, they shall be kept online for the expected lifetime of the machinery and at least 10 years after placing the machinery on the market."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-mach-10-7-paper
+statement: "On request at the time of purchase, the manufacturer shall provide the instructions in paper format free of charge within one month."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-mach-10-7-non-professional
+statement: "Where the machinery is intended for non-professional users, the safety information shall be provided in paper format."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-mach-10-8-declaration
+statement: "The EU declaration of conformity shall accompany the machinery or the instructions shall give the internet address or machine-readable code where it can be accessed."
+obligation: shall
+}
+
+{
+type: primmel.limit
+id: limit-mach-retention
+expression: "retention-years >= 10"
+}
+
+{
+type: primmel.conformance-test
+id: test-mach-retention
+requirement: "req-mach-10-7-digital"
+method: "Selagraph assertion A-MACH-02"
+}

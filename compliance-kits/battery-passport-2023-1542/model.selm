@@ -1,0 +1,91 @@
+lml "1.0"
+
+namespace dpp {
+  prefix dpp
+  uri "https://www.selagraph.org/ns/dpp#"
+}
+
+models Dpp {
+  class BatteryPassport {
+    attribute identifier { type String cardinality 1 }
+    attribute category { type BatteryCategory cardinality 1 }
+    attribute manufacturer { type String cardinality 1 }
+    attribute model { type String cardinality 1 }
+    attribute "qr-link" { type String cardinality 1 }
+    attribute registry { type String }
+    attribute "model-data" { type BatteryModelData cardinality 1 }
+    attribute "individual-data" { type IndividualBatteryData cardinality 0..n }
+  }
+
+  class BatteryModelData {
+    attribute "material-composition" { type String cardinality 1 }
+    attribute "hazardous-substances" { type String cardinality 1 }
+    attribute "critical-raw-materials" { type String cardinality 1 }
+    attribute "carbon-footprint" { type String cardinality 1 }
+    attribute "responsible-sourcing" { type String cardinality 1 }
+    attribute "recycled-content" { type String cardinality 1 }
+    attribute "renewable-content" { type String }
+    attribute "rated-capacity" { type String cardinality 1 }
+    attribute voltage { type String cardinality 1 }
+    attribute "power-capability" { type String cardinality 1 }
+    attribute "expected-lifetime" { type String cardinality 1 }
+    attribute "reference-test" { type String cardinality 1 }
+    attribute "capacity-threshold" { type String }
+    attribute "temperature-range" { type String cardinality 1 }
+    attribute warranty { type String cardinality 1 }
+    attribute "round-trip-efficiency" { type String cardinality 1 }
+    attribute "internal-resistance" { type String cardinality 1 }
+    attribute "c-rate" { type String cardinality 1 }
+    attribute marking { type String cardinality 1 }
+    attribute "declaration-of-conformity" { type String cardinality 1 }
+    attribute "waste-information" { type String cardinality 1 }
+    attribute dismantling { type DismantlingInformation }
+    attribute access { type AccessLevel cardinality 1 }
+  }
+
+  class DismantlingInformation {
+    attribute "exploded-diagram" { type String cardinality 1 }
+    attribute "disassembly-sequence" { type String cardinality 1 }
+    attribute fasteners { type String }
+    attribute tools { type String }
+    attribute "cell-count" { type String }
+    attribute "safety-measures" { type String cardinality 1 }
+    attribute access { type AccessLevel cardinality 1 }
+  }
+
+  class IndividualBatteryData {
+    attribute "performance-durability" { type String cardinality 1 }
+    attribute "state-of-health" { type String cardinality 1 }
+    attribute status { type BatteryStatus cardinality 1 }
+    attribute "use-data" { type String cardinality 1 }
+    attribute access { type AccessLevel cardinality 1 }
+  }
+
+  enum BatteryCategory {
+    value lmt
+    value industrial
+    value ev
+  }
+
+  enum AccessLevel {
+    value public
+    value "legitimate-interest"
+    value "notified-body"
+    value commission
+  }
+
+  enum BatteryStatus {
+    value original
+    value repurposed
+    value reused
+    value remanufactured
+    value waste
+  }
+}
+
+profile dpp {
+  projection html { target: "html" }
+  projection pdf { target: "pdf" }
+  projection json { target: "json" }
+  projection jsonld { target: "jsonld" }
+}

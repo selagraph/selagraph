@@ -1,0 +1,42 @@
+use primmel
+
+{
+type: primmel.requirement
+id: req-dpp-77-1-passport
+statement: "From 18 February 2027, each LMT battery, each industrial battery with a capacity greater than 2 kWh and each electric vehicle battery placed on the market or put into service shall have an electronic record (battery passport)."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-dpp-77-3-identifier
+statement: "The battery passport shall be accessible through a QR code and a unique identifier complying with the referenced ISO/IEC 15459 parts."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-dpp-77-5-interoperable
+statement: "All information in the battery passport shall be based on open standards, be interoperable, machine-readable, structured and searchable, and shall follow an open model for data exchange without vendor lock-in."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-dpp-annex-xiii-access
+statement: "The battery passport shall provide the Annex XIII information with tiered access rights: publicly accessible, for persons with a legitimate interest, for notified bodies and market surveillance authorities, and for the Commission."
+obligation: shall
+}
+
+{
+type: primmel.limit
+id: limit-dpp-model-data-points
+expression: "Annex XIII point 1 data points (a) to (s) present in the model data"
+}
+
+{
+type: primmel.conformance-test
+id: test-dpp-public-data
+requirement: "req-dpp-77-1-passport"
+method: "Selagraph assertions A-DPP-01 to A-DPP-08"
+}

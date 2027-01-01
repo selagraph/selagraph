@@ -1,0 +1,55 @@
+# Projection template: iiRDS / iiRDS-H mapping for the Battery passport kit.
+# TEMPLATE ONLY — not a runnable engine target.
+# Adapter: https://github.com/selagraph/selagraph-rs/issues/149
+# Target vocabulary: iiRDS (http://iirds.tekom.de/iirds#), iiRDS/H, IEC 63485.
+status: template-only
+adapter: https://github.com/selagraph/selagraph-rs/issues/149
+source_model: dpp
+namespace: "https://www.selagraph.org/ns/dpp#"
+target: iiRDS
+notes:
+  - "No iirds target exists in engine 0.0.19; project --target iirds reports SG-Unresolved-006."
+  - "Verify every class and property IRI against the published iiRDS version the adapter targets."
+  - "The WebAssembly-free engine has no RDF store: an iiRDS package is an RDF export the adapter would write."
+mapping:
+  - source: dpp.battery-passport
+    target: iirds:Package
+    properties:
+      - property: iirds:iiRDSVersion
+        value: "1.3 (or the version the adapter pins)"
+  - source: dpp.battery-passport
+    target: iirds:Document
+    properties:
+      - property: iirds:has-document-type
+        value: "iirds:DocumentType instance for battery passport / product information (verify in the ontology)"
+      - property: iirds:title
+        from: model
+      - property: iirds:has-language
+        value: "from the document locale"
+      - property: iirds:relates-to-product-metadata
+        from: identifier
+  - source: dpp.battery-model-data
+    target: iirds:Topic
+    properties:
+      - property: iirds:has-topic-type
+        value: iirds:GenericConcept
+      - property: iirds:title
+        value: "battery model data"
+      - property: iirds:has-content-lifecycle-status
+        value: released
+  - source: dpp.dismantling-information
+    target: iirds:Topic
+    properties:
+      - property: iirds:has-topic-type
+        value: iirds:GenericTask
+      - property: iirds:title
+        value: "dismantling"
+      - property: iirds:relates-to-component
+        from: exploded-diagram
+  - source: dpp.individual-battery-data
+    target: iirds:Topic
+    properties:
+      - property: iirds:has-topic-type
+        value: iirds:GenericConcept
+      - property: iirds:title
+        value: "individual battery data"

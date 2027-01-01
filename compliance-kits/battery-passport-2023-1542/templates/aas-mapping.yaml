@@ -1,0 +1,61 @@
+# Projection template: Asset Administration Shell mapping for the Battery
+# passport kit — IDTA 02099-1 DPP metadata and IDTA 02004 Handover Documentation.
+# TEMPLATE ONLY — not a runnable engine target.
+# Adapter: https://github.com/selagraph/selagraph-rs/issues/149
+status: template-only
+adapter: https://github.com/selagraph/selagraph-rs/issues/149
+source_model: dpp
+namespace: "https://www.selagraph.org/ns/dpp#"
+target: aas
+notes:
+  - "No aas target exists in engine 0.0.19; project --target aas reports SG-Unresolved-006."
+  - "IDTA 02099-1 DppMetadata carries digitalProductPassportId, uniqueProductIdentifier, granularity, dppSchemaVersion, dppStatus and contentSpecificationIds; content submodels are keyed by those specification ids."
+  - "IDTA 02004 v1.2 vs v2.0 differ in the Documents element (SubmodelElementCollection vs SubmodelElementList): pin the version."
+  - "IDTA 02035-2 (Digital Battery Passport Part 2) re-declares the IDTA 02004 submodel identifier: the adapter must disambiguate by a profile flag."
+  - "semanticId values are placeholders; read them from the published IDTA packages, never guess them."
+template:
+  metadata-submodel:
+    idShort: DppMetadata
+    semanticId: "<IDTA 02099-1 DppMetadata submodel semanticId>"
+    elements:
+      - idShort: digitalProductPassportId
+        from: identifier
+      - idShort: uniqueProductIdentifier
+        from: qr-link
+      - idShort: granularity
+        value: "model"
+      - idShort: dppSchemaVersion
+        value: "<version of the DPP schema targeted>"
+      - idShort: dppStatus
+        value: "published"
+      - idShort: contentSpecificationIds
+        value: "<content specification id list from the IDTA package>"
+  handover-submodel:
+    idShort: HandoverDocumentation
+    semanticId: "<IDTA 02004 HandoverDocumentation submodel semanticId>"
+    elements:
+      - idShort: Documents
+        items:
+          - from: model-data.dismantling
+            idShort: "dismantling-<identifier>"
+            elements:
+              - idShort: DocumentId
+                from: identifier
+              - idShort: DocumentClassification
+                value: dismantling
+          - from: model-data
+            idShort: "battery-model-data-<identifier>"
+            elements:
+              - idShort: DocumentId
+                from: identifier
+              - idShort: Title
+                from: model
+  content-submodels:
+    - name: MaterialComposition
+      elements: [material-composition, hazardous-substances, critical-raw-materials]
+    - name: CarbonFootprint
+      elements: [carbon-footprint]
+    - name: ProductCondition
+      elements: [state-of-health]
+    - name: Circularity
+      elements: [recycled-content, renewable-content, disassembly-sequence]

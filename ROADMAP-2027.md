@@ -6,6 +6,8 @@ Child issues: [#33 compliance kits](https://github.com/selagraph/selagraph/issue
 
 Canonical LML interchange programme: [#38 (umbrella)](https://github.com/selagraph/selagraph/issues/38); see §4.9.
 
+Programme artefacts in this repository: [compliance kits](compliance-kits/README.md) · [standards-as-code showcase](showcase/README.md) · [design-partner, governance and engagement programmes](programs/README.md).
+
 > **Status: proposal for owner approval.** This document records research, analysis and proposals. It makes no claim of an external filing, partnership, liaison, talk, analyst briefing, post, media placement or registry submission that has not happened. Every such action is a proposal that requires the owner's prior approval before it is performed (§4.4), and no third-party repository is contacted or filed against.
 
 ## 0. Method and evidence grades

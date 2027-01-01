@@ -1,0 +1,94 @@
+use cra from "model.selm"
+
+{
+type: cra.user-information
+id: user-information
+manufacturer: "Example Devices AG"
+trade-name: "Example Devices"
+postal-address: "Werkstrasse 5, 54321 Examplestadt, Germany"
+email: "security@example.org"
+website: "https://example.org"
+single-point-of-contact: "https://example.org/security/contact"
+cvd-policy-url: "https://example.org/security/coordinated-vulnerability-disclosure"
+product-name: "Example Gateway G1"
+product-type: "Network gateway"
+unique-identification: "EXG-2027-0001"
+intended-purpose: "Connecting industrial sensors to a local network"
+security-environment: "Installed within a trusted plant network"
+essential-functionalities: "Sensor telemetry forwarding and local configuration"
+security-properties: "Secure boot, signed updates, disabled unused services by default"
+risk-circumstances: "Exposure to an untrusted network if the gateway is placed at the network edge"
+declaration-url: "https://example.org/gateway-g1/eu-declaration-of-conformity"
+technical-security-support: "Security updates and vulnerability handling by the Example Devices security team"
+support-period-end: "2032-12-11"
+sbom-location: "https://example.org/gateway-g1/sbom"
+availability-years: 10
+
+instruction {
+  type: cra.instruction
+  topic: secure-use
+  text: "Install the gateway behind the plant firewall; change the default administrator password at first start."
+  applicable: true
+}
+
+instruction {
+  type: cra.instruction
+  topic: data-change
+  text: "Changing the telemetry format changes the data stored in the local cache; export or delete cached data before the change."
+  applicable: true
+}
+
+instruction {
+  type: cra.instruction
+  topic: security-updates
+  text: "Security updates are installed from the local update server through the signed update image."
+  applicable: true
+}
+
+instruction {
+  type: cra.instruction
+  topic: secure-decommissioning
+  text: "Erase the configuration and certificates before disposal; the procedure removes all user data."
+  applicable: true
+}
+
+instruction {
+  type: cra.instruction
+  topic: automatic-updates-off
+  text: "Automatic installation of security updates is enabled by default; turn it off in Settings > Updates."
+  applicable: true
+}
+
+instruction {
+  type: cra.instruction
+  topic: integrator
+  text: "An integrator embedding the gateway supplies its own security-environment statement and preserves the signed update channel."
+  applicable: false
+}
+}
+
+assert #user-information.manufacturer != nil
+assert #user-information.single-point-of-contact != nil
+assert #user-information.cvd-policy-url != nil
+assert #user-information.unique-identification != nil
+assert #user-information.support-period-end != nil
+assert #user-information.availability-years >= 10
+assert count(#user-information.instruction) == 6
+assert count(#user-information.instruction[? topic == "secure-use"]) == 1
+assert count(#user-information.instruction[? topic == "security-updates"]) == 1
+assert count(#user-information.instruction[? topic == "secure-decommissioning"]) == 1
+assert count(#user-information.instruction[? topic == "automatic-updates-off"]) == 1
+assert count(#user-information.instruction[? topic == "integrator"]) == 1
+assert #user-information.postal-address != nil
+assert #user-information.email != nil
+assert #user-information.product-name != nil
+assert #user-information.product-type != nil
+assert #user-information.intended-purpose != nil
+assert #user-information.security-environment != nil
+assert #user-information.essential-functionalities != nil
+assert #user-information.security-properties != nil
+assert #user-information.risk-circumstances != nil
+assert #user-information.technical-security-support != nil
+assert #user-information.sbom-location != nil
+assert #user-information.declaration-url != nil
+assert count(#user-information.instruction[? topic == "data-change"]) == 1

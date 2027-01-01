@@ -1,0 +1,455 @@
+# Proposed R8 conformance cases for selagraph/testsuite (not yet in the suite).
+# Suite document: compliance; clause: compliance#<kit>. See ../shared/validation-plan.md.
+cases:
+- id: compliance/machinery/001
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: "Example Machinery GmbH, Industriestrasse 1, 12345 Examplestadt"
+    designation: "Rice Mill RM-200"
+    intended-use: "Milling rice in a fixed installation"
+    language: en
+    digital: true
+    online-url: "https://example.org/machinery/rm-200/instructions"
+    retention-years: 10
+    access-marking: "QR code on the machine nameplate"
+    paper-on-request: true
+    non-professional: false
+    safety-paper: false
+    declaration-url: "https://example.org/machinery/rm-200/eu-declaration-of-conformity"
+
+    item {
+    type: machinery.instruction-item
+    code: manufacturer-details
+    text: "Business name and full address of the manufacturer and authorised representative."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: designation
+    text: "Designation of the machinery."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: declaration-of-conformity
+    text: "Internet address of the EU declaration of conformity."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: general-description
+    text: "General description of the machinery."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: drawings-and-diagrams
+    text: "Drawings, circuit diagrams and explanations needed for use, maintenance, repair and verification."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: workstations
+    text: "Description of the workstation(s) likely occupied by operators."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: intended-use
+    text: "Description of the intended use."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: misuse-warnings
+    text: "Warnings regarding foreseeable misuse."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: assembly-and-connection
+    text: "Instructions for assembly, set-up and connection."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: noise-and-vibration
+    text: "Installation and assembly instructions to reduce noise and vibration."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: commissioning-and-operation
+    text: "Instructions for commissioning and operation, including training where needed."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: residual-risks
+    text: "Information on residual risks."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: protective-measures
+    text: "Instructions on user protective measures, including personal protective equipment."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: tools
+    text: "Essential characteristics of tools that can be fitted."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: stability
+    text: "Conditions under which the machinery meets stability requirements."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: transport-and-storage
+    text: "Safety instructions for transport, handling and storage."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: accident-and-breakdown
+    text: "Procedure in case of accident or breakdown and safe unblocking."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: maintenance
+    text: "Description of user adjustment and maintenance operations."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: spare-parts
+    text: "Specifications for spare parts affecting health and safety."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: safety-functions
+    text: "Details of safety functions and, where applicable, references to the declaration of conformity or of incorporation."
+    }
+    }
+
+    {
+    type: machinery.technical-documentation
+    id: technical-documentation
+    description: "Technical documentation for the Rice Mill RM-200."
+    risk-assessment: "Risk assessment for the milling chamber."
+    instructions: "Copy of the instructions for use in Annex III, point 1.7.4.2."
+    source-code: "Available to market surveillance authorities on reasoned request."
+    self-evolving: "Not applicable; the safety functions are not self-evolving."
+    }
+
+    assert #instructions.online-url != nil
+    assert #instructions.retention-years >= 10
+    assert #instructions.access-marking != nil
+    assert #instructions.paper-on-request == true
+    assert not #instructions.non-professional or #instructions.safety-paper == true
+    assert count(#instructions.item) == 20
+    assert count(#instructions.item[? code == "manufacturer-details"]) == 1
+    assert count(#instructions.item[? code == "designation"]) == 1
+    assert count(#instructions.item[? code == "declaration-of-conformity"]) == 1
+    assert count(#instructions.item[? code == "general-description"]) == 1
+    assert count(#instructions.item[? code == "drawings-and-diagrams"]) == 1
+    assert count(#instructions.item[? code == "workstations"]) == 1
+    assert count(#instructions.item[? code == "intended-use"]) == 1
+    assert count(#instructions.item[? code == "misuse-warnings"]) == 1
+    assert count(#instructions.item[? code == "assembly-and-connection"]) == 1
+    assert count(#instructions.item[? code == "noise-and-vibration"]) == 1
+    assert count(#instructions.item[? code == "commissioning-and-operation"]) == 1
+    assert count(#instructions.item[? code == "residual-risks"]) == 1
+    assert count(#instructions.item[? code == "protective-measures"]) == 1
+    assert count(#instructions.item[? code == "tools"]) == 1
+    assert count(#instructions.item[? code == "stability"]) == 1
+    assert count(#instructions.item[? code == "transport-and-storage"]) == 1
+    assert count(#instructions.item[? code == "accident-and-breakdown"]) == 1
+    assert count(#instructions.item[? code == "maintenance"]) == 1
+    assert count(#instructions.item[? code == "spare-parts"]) == 1
+    assert count(#instructions.item[? code == "safety-functions"]) == 1
+  expect:
+    codes: []
+- id: compliance/machinery/002
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: Example Machinery GmbH
+    intended-use: Milling rice in a fixed installation
+    language: en
+    digital: true
+    online-url: "https://example.org/instructions"
+    retention-years: 10
+    access-marking: "QR code on the nameplate"
+    paper-on-request: true
+    non-professional: false
+    safety-paper: false
+    declaration-url: "https://example.org/eu-declaration-of-conformity"
+    }
+  expect:
+    codes:
+    - SG-Type-002
+- id: compliance/machinery/003
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: Example Machinery GmbH
+    designation: Rice Mill RM-200
+    intended-use: Milling rice in a fixed installation
+    language: en
+    digital: true
+    online-url: "https://example.org/instructions"
+    retention-years: 10
+    access-marking: "QR code on the nameplate"
+    paper-on-request: true
+    non-professional: false
+    safety-paper: false
+    declaration-url: "https://example.org/eu-declaration-of-conformity"
+
+    item {
+    type: machinery.instruction-item
+    code: not-a-code
+    text: "Item text."
+    }
+    }
+  expect:
+    codes:
+    - SG-Type-004
+- id: compliance/machinery/004
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: Example Machinery GmbH
+    designation: Rice Mill RM-200
+    intended-use: Milling rice in a fixed installation
+    language: en
+    digital: true
+    retention-years: 10
+    access-marking: "QR code on the nameplate"
+    paper-on-request: true
+    non-professional: false
+    safety-paper: false
+    declaration-url: "https://example.org/eu-declaration-of-conformity"
+    }
+  expect:
+    codes:
+    - SG-Type-002
+- id: compliance/machinery/005
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: Example Machinery GmbH
+    designation: Rice Mill RM-200
+    intended-use: Milling rice in a fixed installation
+    language: en
+    digital: true
+    online-url: "https://example.org/instructions"
+    retention-years: 9
+    access-marking: "QR code on the nameplate"
+    paper-on-request: true
+    non-professional: false
+    safety-paper: false
+    declaration-url: "https://example.org/eu-declaration-of-conformity"
+    }
+
+    assert #instructions.retention-years >= 10
+  expect:
+    codes:
+    - SG-Eval-002
+- id: compliance/machinery/006
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: Example Machinery GmbH
+    designation: Rice Mill RM-200
+    intended-use: Milling rice in a fixed installation
+    language: en
+    digital: true
+    online-url: "https://example.org/instructions"
+    retention-years: 10
+    paper-on-request: true
+    non-professional: false
+    safety-paper: false
+    declaration-url: "https://example.org/eu-declaration-of-conformity"
+    }
+  expect:
+    codes:
+    - SG-Type-002
+- id: compliance/machinery/007
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: Example Machinery GmbH
+    designation: Rice Mill RM-200
+    intended-use: Milling rice in a fixed installation
+    language: en
+    digital: true
+    online-url: "https://example.org/instructions"
+    retention-years: 10
+    access-marking: "QR code on the nameplate"
+    paper-on-request: false
+    non-professional: false
+    safety-paper: false
+    declaration-url: "https://example.org/eu-declaration-of-conformity"
+    }
+
+    assert #instructions.paper-on-request == true
+  expect:
+    codes:
+    - SG-Eval-002
+- id: compliance/machinery/008
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: Example Machinery GmbH
+    designation: Rice Mill RM-200
+    intended-use: Milling rice in a fixed installation
+    language: en
+    digital: true
+    online-url: "https://example.org/instructions"
+    retention-years: 10
+    access-marking: "QR code on the nameplate"
+    paper-on-request: true
+    non-professional: true
+    safety-paper: false
+    declaration-url: "https://example.org/eu-declaration-of-conformity"
+    }
+
+    assert not #instructions.non-professional or #instructions.safety-paper == true
+  expect:
+    codes:
+    - SG-Eval-002
+- id: compliance/machinery/009
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: Example Machinery GmbH
+    designation: Rice Mill RM-200
+    intended-use: Milling rice in a fixed installation
+    language: en
+    digital: true
+    online-url: "https://example.org/instructions"
+    retention-years: 10
+    access-marking: "QR code on the nameplate"
+    paper-on-request: true
+    non-professional: false
+    safety-paper: false
+    declaration-url: "https://example.org/eu-declaration-of-conformity"
+
+    item {
+    type: machinery.instruction-item
+    code: manufacturer-details
+    text: "Item text."
+    }
+
+    item {
+    type: machinery.instruction-item
+    code: designation
+    text: "Item text."
+    }
+    }
+
+    assert count(#instructions.item) == 20
+  expect:
+    codes:
+    - SG-Eval-002
+- id: compliance/machinery/010
+  clause: compliance#machinery
+  kind: evaluate
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+  expr: model.describe("machinery.instruction-set").slots |> count
+  expect:
+    value: 13
+- id: compliance/machinery/011
+  clause: compliance#machinery
+  kind: project
+  target: jsonld
+  input: |
+    use machinery from "fixtures/compliance/machinery/model.selm"
+
+    {
+    type: machinery.instruction-set
+    id: instructions
+    manufacturer: Example Machinery GmbH
+    designation: Rice Mill RM-200
+    intended-use: Milling rice in a fixed installation
+    language: en
+    digital: true
+    online-url: "https://example.org/instructions"
+    retention-years: 10
+    access-marking: "QR code on the nameplate"
+    paper-on-request: true
+    non-professional: false
+    safety-paper: false
+    declaration-url: "https://example.org/eu-declaration-of-conformity"
+    }
+  expect:
+    text: '{"@context":{"machinery":"https://www.selagraph.org/ns/machinery#"},"@type":"document","slots":{},"content":[{"@type":"use","slots":{},"content":["machinery from \"fixtures/compliance/machinery/model.selm\""]},{"@type":"machinery:instruction-set","@id":"instructions","slots":{"access-marking":"QR code on the nameplate","declaration-url":"https://example.org/eu-declaration-of-conformity","designation":"Rice Mill RM-200","digital":true,"intended-use":"Milling rice in a fixed installation","language":"en","manufacturer":"Example Machinery GmbH","non-professional":false,"online-url":"https://example.org/instructions","paper-on-request":true,"retention-years":10.0,"safety-paper":false},"content":[]}]}'
+- id: compliance/machinery/012
+  clause: compliance#machinery
+  kind: diagnose
+  input: |
+    use primmel
+
+    {
+    type: primmel.requirement
+    id: req-mach-001
+    statement: "Instructions kept online for at least 10 years."
+    obligation: shall
+    }
+  expect:
+    codes:
+    - SG-Profile-004

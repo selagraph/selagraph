@@ -1,0 +1,313 @@
+# Proposed R8 conformance cases for selagraph/testsuite (not yet in the suite).
+# Suite document: compliance; clause: compliance#<kit>. See ../shared/validation-plan.md.
+cases:
+- id: compliance/cra/001
+  clause: compliance#cra
+  kind: diagnose
+  input: |
+    use cra from "fixtures/compliance/cra/model.selm"
+
+    {
+    type: cra.user-information
+    id: user-information
+    manufacturer: "Example Devices AG"
+    trade-name: "Example Devices"
+    postal-address: "Werkstrasse 5, 54321 Examplestadt, Germany"
+    email: "security@example.org"
+    website: "https://example.org"
+    single-point-of-contact: "https://example.org/security/contact"
+    cvd-policy-url: "https://example.org/security/coordinated-vulnerability-disclosure"
+    product-name: "Example Gateway G1"
+    product-type: "Network gateway"
+    unique-identification: "EXG-2027-0001"
+    intended-purpose: "Connecting industrial sensors to a local network"
+    security-environment: "Installed within a trusted plant network"
+    essential-functionalities: "Sensor telemetry forwarding and local configuration"
+    security-properties: "Secure boot, signed updates, disabled unused services by default"
+    risk-circumstances: "Exposure to an untrusted network if the gateway is placed at the network edge"
+    declaration-url: "https://example.org/gateway-g1/eu-declaration-of-conformity"
+    technical-security-support: "Security updates and vulnerability handling by the Example Devices security team"
+    support-period-end: "2032-12-11"
+    sbom-location: "https://example.org/gateway-g1/sbom"
+    availability-years: 10
+
+    instruction {
+      type: cra.instruction
+      topic: secure-use
+      text: "Install the gateway behind the plant firewall; change the default administrator password at first start."
+      applicable: true
+    }
+
+    instruction {
+      type: cra.instruction
+      topic: data-change
+      text: "Changing the telemetry format changes the data stored in the local cache; export or delete cached data before the change."
+      applicable: true
+    }
+
+    instruction {
+      type: cra.instruction
+      topic: security-updates
+      text: "Security updates are installed from the local update server through the signed update image."
+      applicable: true
+    }
+
+    instruction {
+      type: cra.instruction
+      topic: secure-decommissioning
+      text: "Erase the configuration and certificates before disposal; the procedure removes all user data."
+      applicable: true
+    }
+
+    instruction {
+      type: cra.instruction
+      topic: automatic-updates-off
+      text: "Automatic installation of security updates is enabled by default; turn it off in Settings > Updates."
+      applicable: true
+    }
+
+    instruction {
+      type: cra.instruction
+      topic: integrator
+      text: "An integrator embedding the gateway supplies its own security-environment statement and preserves the signed update channel."
+      applicable: false
+    }
+    }
+
+    assert #user-information.manufacturer != nil
+    assert #user-information.single-point-of-contact != nil
+    assert #user-information.cvd-policy-url != nil
+    assert #user-information.unique-identification != nil
+    assert #user-information.support-period-end != nil
+    assert #user-information.availability-years >= 10
+    assert count(#user-information.instruction) == 6
+    assert count(#user-information.instruction[? topic == "secure-use"]) == 1
+    assert count(#user-information.instruction[? topic == "security-updates"]) == 1
+    assert count(#user-information.instruction[? topic == "secure-decommissioning"]) == 1
+    assert count(#user-information.instruction[? topic == "automatic-updates-off"]) == 1
+    assert count(#user-information.instruction[? topic == "integrator"]) == 1
+    assert #user-information.postal-address != nil
+    assert #user-information.email != nil
+    assert #user-information.product-name != nil
+    assert #user-information.product-type != nil
+    assert #user-information.intended-purpose != nil
+    assert #user-information.security-environment != nil
+    assert #user-information.essential-functionalities != nil
+    assert #user-information.security-properties != nil
+    assert #user-information.risk-circumstances != nil
+    assert #user-information.technical-security-support != nil
+    assert #user-information.sbom-location != nil
+    assert #user-information.declaration-url != nil
+    assert count(#user-information.instruction[? topic == "data-change"]) == 1
+  expect:
+    codes: []
+- id: compliance/cra/002
+  clause: compliance#cra
+  kind: diagnose
+  input: |
+    use cra from "fixtures/compliance/cra/model.selm"
+
+    {
+    type: cra.user-information
+    id: user-information
+    manufacturer: "Example Devices AG"
+    postal-address: "Werkstrasse 5, 54321 Examplestadt"
+    email: "security@example.org"
+    cvd-policy-url: "https://example.org/security/cvd"
+    product-name: "Example Gateway G1"
+    product-type: "Network gateway"
+    unique-identification: "EXG-2027-0001"
+    intended-purpose: "Connecting industrial sensors"
+    security-environment: "Trusted plant network"
+    essential-functionalities: "Telemetry forwarding"
+    security-properties: "Secure boot, signed updates"
+    risk-circumstances: "Exposure to an untrusted network"
+    technical-security-support: "Security team"
+    support-period-end: "2032-12-11"
+    }
+  expect:
+    codes:
+    - SG-Type-002
+- id: compliance/cra/003
+  clause: compliance#cra
+  kind: diagnose
+  input: |
+    use cra from "fixtures/compliance/cra/model.selm"
+
+    {
+    type: cra.user-information
+    id: user-information
+    manufacturer: "Example Devices AG"
+    postal-address: "Werkstrasse 5, 54321 Examplestadt"
+    email: "security@example.org"
+    single-point-of-contact: "https://example.org/security/contact"
+    cvd-policy-url: "https://example.org/security/cvd"
+    product-name: "Example Gateway G1"
+    product-type: "Network gateway"
+    unique-identification: "EXG-2027-0001"
+    intended-purpose: "Connecting industrial sensors"
+    security-environment: "Trusted plant network"
+    essential-functionalities: "Telemetry forwarding"
+    security-properties: "Secure boot, signed updates"
+    risk-circumstances: "Exposure to an untrusted network"
+    technical-security-support: "Security team"
+    support-period-end: "2032-12-11"
+
+    instruction {
+    type: cra.instruction
+    topic: unknown-topic
+    text: "Instruction text."
+    applicable: true
+    }
+    }
+  expect:
+    codes:
+    - SG-Type-004
+- id: compliance/cra/004
+  clause: compliance#cra
+  kind: diagnose
+  input: |
+    use cra from "fixtures/compliance/cra/model.selm"
+
+    {
+    type: cra.user-information
+    id: user-information
+    manufacturer: "Example Devices AG"
+    postal-address: "Werkstrasse 5, 54321 Examplestadt"
+    email: "security@example.org"
+    single-point-of-contact: "https://example.org/security/contact"
+    cvd-policy-url: "https://example.org/security/cvd"
+    product-name: "Example Gateway G1"
+    product-type: "Network gateway"
+    unique-identification: "EXG-2027-0001"
+    intended-purpose: "Connecting industrial sensors"
+    security-environment: "Trusted plant network"
+    essential-functionalities: "Telemetry forwarding"
+    security-properties: "Secure boot, signed updates"
+    risk-circumstances: "Exposure to an untrusted network"
+    technical-security-support: "Security team"
+    support-period-end: "2032-12-11"
+
+    availability-years: 9
+    }
+
+    assert #user-information.availability-years >= 10
+  expect:
+    codes:
+    - SG-Eval-002
+- id: compliance/cra/005
+  clause: compliance#cra
+  kind: diagnose
+  input: |
+    use cra from "fixtures/compliance/cra/model.selm"
+
+    {
+    type: cra.user-information
+    id: user-information
+    manufacturer: "Example Devices AG"
+    postal-address: "Werkstrasse 5, 54321 Examplestadt"
+    email: "security@example.org"
+    single-point-of-contact: "https://example.org/security/contact"
+    cvd-policy-url: "https://example.org/security/cvd"
+    product-name: "Example Gateway G1"
+    product-type: "Network gateway"
+    unique-identification: "EXG-2027-0001"
+    intended-purpose: "Connecting industrial sensors"
+    security-environment: "Trusted plant network"
+    essential-functionalities: "Telemetry forwarding"
+    security-properties: "Secure boot, signed updates"
+    risk-circumstances: "Exposure to an untrusted network"
+    technical-security-support: "Security team"
+    support-period-end: "2032-12-11"
+
+    instruction {
+    type: cra.instruction
+    topic: secure-use
+    text: "Instruction text."
+    applicable: true
+    }
+
+    instruction {
+    type: cra.instruction
+    topic: data-change
+    text: "Instruction text."
+    applicable: true
+    }
+
+    instruction {
+    type: cra.instruction
+    topic: security-updates
+    text: "Instruction text."
+    applicable: true
+    }
+
+    instruction {
+    type: cra.instruction
+    topic: automatic-updates-off
+    text: "Instruction text."
+    applicable: true
+    }
+
+    instruction {
+    type: cra.instruction
+    topic: integrator
+    text: "Instruction text."
+    applicable: true
+    }
+    }
+
+    assert count(#user-information.instruction) == 6
+  expect:
+    codes:
+    - SG-Eval-002
+- id: compliance/cra/006
+  clause: compliance#cra
+  kind: evaluate
+  input: |
+    use cra from "fixtures/compliance/cra/model.selm"
+  expr: model.describe("cra.user-information").slots |> count
+  expect:
+    value: 21
+- id: compliance/cra/007
+  clause: compliance#cra
+  kind: project
+  target: jsonld
+  input: |
+    use cra from "fixtures/compliance/cra/model.selm"
+
+    {
+    type: cra.user-information
+    id: user-information
+    manufacturer: "Example Devices AG"
+    postal-address: "Werkstrasse 5, 54321 Examplestadt"
+    email: "security@example.org"
+    single-point-of-contact: "https://example.org/security/contact"
+    cvd-policy-url: "https://example.org/security/cvd"
+    product-name: "Example Gateway G1"
+    product-type: "Network gateway"
+    unique-identification: "EXG-2027-0001"
+    intended-purpose: "Connecting industrial sensors"
+    security-environment: "Trusted plant network"
+    essential-functionalities: "Telemetry forwarding"
+    security-properties: "Secure boot, signed updates"
+    risk-circumstances: "Exposure to an untrusted network"
+    technical-security-support: "Security team"
+    support-period-end: "2032-12-11"
+    }
+  expect:
+    text: '{"@context":{"cra":"https://www.selagraph.org/ns/cra#"},"@type":"document","slots":{},"content":[{"@type":"use","slots":{},"content":["cra from \"fixtures/compliance/cra/model.selm\""]},{"@type":"cra:user-information","@id":"user-information","slots":{"cvd-policy-url":"https://example.org/security/cvd","email":"security@example.org","essential-functionalities":"Telemetry forwarding","intended-purpose":"Connecting industrial sensors","manufacturer":"Example Devices AG","postal-address":"Werkstrasse 5, 54321 Examplestadt","product-name":"Example Gateway G1","product-type":"Network gateway","risk-circumstances":"Exposure to an untrusted network","security-environment":"Trusted plant network","security-properties":"Secure boot, signed updates","single-point-of-contact":"https://example.org/security/contact","support-period-end":"2032-12-11","technical-security-support":"Security team","unique-identification":"EXG-2027-0001"},"content":[]}]}'
+- id: compliance/cra/008
+  clause: compliance#cra
+  kind: diagnose
+  input: |
+    use primmel
+
+    {
+    type: primmel.requirement
+    id: req-cra-001
+    statement: "The product shall be accompanied by the Annex II information."
+    obligation: shall
+    }
+  expect:
+    codes:
+    - SG-Profile-004

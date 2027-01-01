@@ -1,0 +1,49 @@
+# Projection template: Asset Administration Shell handover documentation
+# (IDTA 02004) for the Machinery kit.
+# TEMPLATE ONLY — not a runnable engine target.
+# Adapter: https://github.com/selagraph/selagraph-rs/issues/149
+status: template-only
+adapter: https://github.com/selagraph/selagraph-rs/issues/149
+source_model: machinery
+namespace: "https://www.selagraph.org/ns/machinery#"
+target: aas
+notes:
+  - "No aas target exists in engine 0.0.19; project --target aas reports SG-Unresolved-006."
+  - "IDTA 02004-1-2 (v1.2) and IDTA 02004-2.0 (v2.0) differ: v1.2 models Documents as a SubmodelElementCollection, v2.0 as a SubmodelElementList. Pin the version."
+  - "semanticId values must be read from the published IDTA package; the placeholders below are deliberately not invented IRDIs."
+template:
+  submodel:
+    idShort: HandoverDocumentation
+    semanticId: "<IDTA 02004 HandoverDocumentation submodel semanticId — read from the published package>"
+    kind: Instance
+    elements:
+      - idShort: Documents
+        modelType: "SubmodelElementList (IDTA 02004-2.0) or SubmodelElementCollection (IDTA 02004-1-2)"
+        semanticId: "<IDTA 02004 Documents semanticId>"
+        items:
+          - from: machinery.instruction-set
+            idShort: "instruction-set-<designation>"
+            elements:
+              - idShort: DocumentId
+                value: "designation"
+              - idShort: DocumentVersion
+                value: "from the published release / retention snapshot"
+              - idShort: DocumentClassification
+                from: "item codes / document type"
+              - idShort: DocumentFile
+                from: "the HTML or PDF rendition of the instruction set"
+          - from: machinery.instruction-item
+            idShort: "item-<code>"
+            elements:
+              - idShort: Title
+                from: text
+              - idShort: DocumentClassification
+                from: code
+  documentation:
+    - from: machinery.technical-documentation
+      idShort: "technical-documentation-<id>"
+      elements:
+        - idShort: Description
+          from: description
+        - idShort: DocumentId
+          value: "the technical documentation identifier"

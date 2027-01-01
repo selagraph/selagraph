@@ -1,0 +1,373 @@
+# Proposed R8 conformance cases for selagraph/testsuite (not yet in the suite).
+# Suite document: compliance; clause: compliance#<kit>. See ../shared/validation-plan.md.
+cases:
+- id: compliance/battery-passport/001
+  clause: compliance#battery-passport
+  kind: diagnose
+  input: |
+    use dpp from "fixtures/compliance/dpp/model.selm"
+
+    {
+    type: dpp.battery-passport
+    id: passport
+    identifier: "urn:iso:std:iso:15459:1:AB12345"
+    category: industrial
+    manufacturer: "Example Cells S.A."
+    model: "CellPack 48V 100Ah"
+    qr-link: "https://example.org/dpp/AB12345"
+    registry: "https://example.org/dpp-registry/AB12345"
+
+    model-data {
+      type: dpp.battery-model-data
+      material-composition: "Lithium iron phosphate (LFP), graphite anode"
+      hazardous-substances: "No mercury, cadmium or lead above the threshold"
+      critical-raw-materials: "Lithium, graphite"
+      carbon-footprint: "42 kg CO2e per kWh (declaration under Article 7)"
+      responsible-sourcing: "Due diligence report published under Article 52(3)"
+      recycled-content: "Cobalt 16 %, lithium 6 %, nickel 6 %, lead 85 %"
+      renewable-content: "38 %"
+      rated-capacity: "100 Ah"
+      voltage: "40.0 V to 58.4 V; 50.0 V nominal"
+      power-capability: "5 kW continuous"
+      expected-lifetime: "4000 cycles"
+      reference-test: "IEC 62660-3 reference cycle test"
+      temperature-range: "-20 °C to 60 °C"
+      warranty: "5 years"
+      round-trip-efficiency: "95 % initial; 92 % at 50 % cycle life"
+      internal-resistance: "8 mOhm cell, 14 mOhm pack"
+      c-rate: "1C"
+      marking: "Article 13(4) and (5) markings applied"
+      declaration-of-conformity: "https://example.org/doc/AB12345"
+      waste-information: "Collection and recycling information under Article 74(1)"
+      access: public
+
+      dismantling {
+        type: dpp.dismantling-information
+        exploded-diagram: "diagram-01.svg"
+        disassembly-sequence: "10 steps, fasteners listed in sequence"
+        fasteners: "M6 bolts, 8 off"
+        tools: "Torque wrench, insulated screwdriver"
+        cell-count: "16 cells, 2x8 layout"
+        safety-measures: "Discharge to 30 % SoC; wear class 0 gloves"
+        access: legitimate-interest
+      }
+    }
+
+    individual-data {
+      type: dpp.individual-battery-data
+      performance-durability: "100 Ah rated; 95 % after 1000 cycles"
+      state-of-health: "97 %"
+      status: original
+      use-data: "Charge-discharge cycles: 120; no accidents"
+      access: legitimate-interest
+    }
+    }
+
+    assert #passport.identifier != nil
+    assert #passport.category == "industrial"
+    assert #passport.qr-link != nil
+    assert #passport.model-data.access == "public"
+    assert #passport.model-data.carbon-footprint != nil
+    assert #passport.model-data.recycled-content != nil
+    assert #passport.model-data.dismantling.access == "legitimate-interest"
+    assert #passport.individual-data.status == "original"
+    assert #passport.individual-data.state-of-health != nil
+    assert #passport.model-data.dismantling.exploded-diagram != nil
+    assert #passport.model-data.warranty != nil
+    assert #passport.model-data.rated-capacity != nil
+    assert #passport.model-data.expected-lifetime != nil
+    assert #passport.model-data.reference-test != nil
+    assert #passport.model-data.responsible-sourcing != nil
+    assert #passport.model-data.declaration-of-conformity != nil
+  expect:
+    codes: []
+- id: compliance/battery-passport/002
+  clause: compliance#battery-passport
+  kind: diagnose
+  input: |
+    use dpp from "fixtures/compliance/dpp/model.selm"
+
+    {
+    type: dpp.battery-passport
+    id: passport
+    category: industrial
+    manufacturer: "Example Cells S.A."
+    model: "CellPack 48V 100Ah"
+    qr-link: "https://example.org/dpp/AB12345"
+
+    model-data {
+    type: dpp.battery-model-data
+    material-composition: "LFP"
+    hazardous-substances: "none"
+    critical-raw-materials: "lithium"
+    carbon-footprint: "42 kg CO2e/kWh"
+    responsible-sourcing: "report"
+    recycled-content: "cobalt 16 %"
+    rated-capacity: "100 Ah"
+    voltage: "50 V"
+    power-capability: "5 kW"
+    expected-lifetime: "4000 cycles"
+    reference-test: "IEC 62660-3"
+    temperature-range: "-20 to 60 C"
+    warranty: "5 years"
+    round-trip-efficiency: "95 %"
+    internal-resistance: "8 mOhm"
+    c-rate: "1C"
+    marking: "applied"
+    declaration-of-conformity: "https://example.org/doc"
+    waste-information: "Article 74"
+    access: public
+    }
+    }
+  expect:
+    codes:
+    - SG-Type-002
+- id: compliance/battery-passport/003
+  clause: compliance#battery-passport
+  kind: diagnose
+  input: |
+    use dpp from "fixtures/compliance/dpp/model.selm"
+
+    {
+    type: dpp.battery-passport
+    id: passport
+    identifier: "urn:iso:std:iso:15459:1:AB12345"
+    category: gadget
+    manufacturer: "Example Cells S.A."
+    model: "CellPack 48V 100Ah"
+    qr-link: "https://example.org/dpp/AB12345"
+
+    model-data {
+    type: dpp.battery-model-data
+    material-composition: "LFP"
+    hazardous-substances: "none"
+    critical-raw-materials: "lithium"
+    carbon-footprint: "42 kg CO2e/kWh"
+    responsible-sourcing: "report"
+    recycled-content: "cobalt 16 %"
+    rated-capacity: "100 Ah"
+    voltage: "50 V"
+    power-capability: "5 kW"
+    expected-lifetime: "4000 cycles"
+    reference-test: "IEC 62660-3"
+    temperature-range: "-20 to 60 C"
+    warranty: "5 years"
+    round-trip-efficiency: "95 %"
+    internal-resistance: "8 mOhm"
+    c-rate: "1C"
+    marking: "applied"
+    declaration-of-conformity: "https://example.org/doc"
+    waste-information: "Article 74"
+    access: public
+    }
+    }
+  expect:
+    codes:
+    - SG-Type-004
+- id: compliance/battery-passport/004
+  clause: compliance#battery-passport
+  kind: diagnose
+  input: |
+    use dpp from "fixtures/compliance/dpp/model.selm"
+
+    {
+    type: dpp.battery-passport
+    id: passport
+    identifier: "urn:iso:std:iso:15459:1:AB12345"
+    category: ev
+    manufacturer: "Example Cells S.A."
+    model: "CellPack 48V 100Ah"
+    qr-link: "https://example.org/dpp/AB12345"
+
+    model-data {
+    type: dpp.battery-model-data
+    material-composition: "LFP"
+    hazardous-substances: "none"
+    critical-raw-materials: "lithium"
+    carbon-footprint: "42 kg CO2e/kWh"
+    responsible-sourcing: "report"
+    recycled-content: "cobalt 16 %"
+    rated-capacity: "100 Ah"
+    voltage: "50 V"
+    power-capability: "5 kW"
+    expected-lifetime: "4000 cycles"
+    reference-test: "IEC 62660-3"
+    temperature-range: "-20 to 60 C"
+    warranty: "5 years"
+    round-trip-efficiency: "95 %"
+    internal-resistance: "8 mOhm"
+    c-rate: "1C"
+    marking: "applied"
+    declaration-of-conformity: "https://example.org/doc"
+    waste-information: "Article 74"
+    access: public
+    }
+    }
+
+    assert #passport.category == "industrial"
+  expect:
+    codes:
+    - SG-Eval-002
+- id: compliance/battery-passport/005
+  clause: compliance#battery-passport
+  kind: diagnose
+  input: |
+    use dpp from "fixtures/compliance/dpp/model.selm"
+
+    {
+    type: dpp.battery-passport
+    id: passport
+    identifier: "urn:iso:std:iso:15459:1:AB12345"
+    category: industrial
+    manufacturer: "Example Cells S.A."
+    model: "CellPack 48V 100Ah"
+    qr-link: "https://example.org/dpp/AB12345"
+
+    model-data {
+    type: dpp.battery-model-data
+    material-composition: "LFP"
+    hazardous-substances: "none"
+    critical-raw-materials: "lithium"
+    carbon-footprint: "42 kg CO2e/kWh"
+    responsible-sourcing: "report"
+    recycled-content: "cobalt 16 %"
+    rated-capacity: "100 Ah"
+    voltage: "50 V"
+    power-capability: "5 kW"
+    expected-lifetime: "4000 cycles"
+    reference-test: "IEC 62660-3"
+    temperature-range: "-20 to 60 C"
+    warranty: "5 years"
+    round-trip-efficiency: "95 %"
+    internal-resistance: "8 mOhm"
+    c-rate: "1C"
+    marking: "applied"
+    declaration-of-conformity: "https://example.org/doc"
+    waste-information: "Article 74"
+    access: legitimate-interest
+    }
+    }
+
+    assert #passport.model-data.access == "public"
+  expect:
+    codes:
+    - SG-Eval-002
+- id: compliance/battery-passport/006
+  clause: compliance#battery-passport
+  kind: diagnose
+  input: |
+    use dpp from "fixtures/compliance/dpp/model.selm"
+
+    {
+    type: dpp.battery-passport
+    id: passport
+    identifier: "urn:iso:std:iso:15459:1:AB12345"
+    category: industrial
+    manufacturer: "Example Cells S.A."
+    model: "CellPack 48V 100Ah"
+    qr-link: "https://example.org/dpp/AB12345"
+
+    model-data {
+    type: dpp.battery-model-data
+    material-composition: "LFP"
+    hazardous-substances: "none"
+    critical-raw-materials: "lithium"
+    carbon-footprint: "42 kg CO2e/kWh"
+    responsible-sourcing: "report"
+    recycled-content: "cobalt 16 %"
+    rated-capacity: "100 Ah"
+    voltage: "50 V"
+    power-capability: "5 kW"
+    expected-lifetime: "4000 cycles"
+    reference-test: "IEC 62660-3"
+    temperature-range: "-20 to 60 C"
+    warranty: "5 years"
+    round-trip-efficiency: "95 %"
+    internal-resistance: "8 mOhm"
+    c-rate: "1C"
+    marking: "applied"
+    declaration-of-conformity: "https://example.org/doc"
+    waste-information: "Article 74"
+    access: public
+    }
+
+    individual-data {
+    type: dpp.individual-battery-data
+    performance-durability: "100 Ah"
+    state-of-health: "97 %"
+    status: waste
+    use-data: "none"
+    access: legitimate-interest
+    }
+    }
+
+    assert #passport.individual-data.status == "original"
+  expect:
+    codes:
+    - SG-Eval-002
+- id: compliance/battery-passport/007
+  clause: compliance#battery-passport
+  kind: evaluate
+  input: |
+    use dpp from "fixtures/compliance/dpp/model.selm"
+  expr: model.describe("dpp.battery-passport").slots |> count
+  expect:
+    value: 8
+- id: compliance/battery-passport/008
+  clause: compliance#battery-passport
+  kind: diagnose
+  input: |
+    use primmel
+
+    {
+    type: primmel.requirement
+    id: req-dpp-001
+    statement: "The battery passport shall have a unique identifier."
+    obligation: shall
+    }
+  expect:
+    codes:
+    - SG-Profile-004
+- id: compliance/battery-passport/009
+  clause: compliance#battery-passport
+  kind: project
+  target: jsonld
+  input: |
+    use dpp from "fixtures/compliance/dpp/model.selm"
+
+    {
+    type: dpp.battery-passport
+    id: passport
+    identifier: "urn:iso:std:iso:15459:1:AB12345"
+    category: industrial
+    manufacturer: "Example Cells S.A."
+    model: "CellPack 48V 100Ah"
+    qr-link: "https://example.org/dpp/AB12345"
+
+    model-data {
+    type: dpp.battery-model-data
+    material-composition: "LFP"
+    hazardous-substances: "none"
+    critical-raw-materials: "lithium"
+    carbon-footprint: "42 kg CO2e/kWh"
+    responsible-sourcing: "report"
+    recycled-content: "cobalt 16 %"
+    rated-capacity: "100 Ah"
+    voltage: "50 V"
+    power-capability: "5 kW"
+    expected-lifetime: "4000 cycles"
+    reference-test: "IEC 62660-3"
+    temperature-range: "-20 to 60 C"
+    warranty: "5 years"
+    round-trip-efficiency: "95 %"
+    internal-resistance: "8 mOhm"
+    c-rate: "1C"
+    marking: "applied"
+    declaration-of-conformity: "https://example.org/doc"
+    waste-information: "Article 74"
+    access: public
+    }
+    }
+  expect:
+    text: '{"@context":{"dpp":"https://www.selagraph.org/ns/dpp#"},"@type":"document","slots":{},"content":[{"@type":"use","slots":{},"content":["dpp from \"fixtures/compliance/dpp/model.selm\""]},{"@type":"dpp:battery-passport","@id":"passport","slots":{"category":"industrial","identifier":"urn:iso:std:iso:15459:1:AB12345","manufacturer":"Example Cells S.A.","model":"CellPack 48V 100Ah","model-data":{"@type":"dpp:battery-model-data","slots":{"access":"public","c-rate":"1C","carbon-footprint":"42 kg CO2e/kWh","critical-raw-materials":"lithium","declaration-of-conformity":"https://example.org/doc","expected-lifetime":"4000 cycles","hazardous-substances":"none","internal-resistance":"8 mOhm","marking":"applied","material-composition":"LFP","power-capability":"5 kW","rated-capacity":"100 Ah","recycled-content":"cobalt 16 %","reference-test":"IEC 62660-3","responsible-sourcing":"report","round-trip-efficiency":"95 %","temperature-range":"-20 to 60 C","voltage":"50 V","warranty":"5 years","waste-information":"Article
+      74"},"content":[]},"qr-link":"https://example.org/dpp/AB12345"},"content":[]}]}'

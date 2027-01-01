@@ -1,0 +1,73 @@
+# Projection template: CRA Annex II user-information mapping.
+# A checklist/mapping for the CRA kit; not an engine projection target.
+status: template-only
+source_model: cra
+namespace: "https://www.selagraph.org/ns/cra#"
+target: null
+notes:
+  - "CRA Annex II does not prescribe iiRDS, AAS or a DPP payload; HTML and PDF renderings and JSON-LD data are served by engine 0.0.19 today."
+  - "The SBOM (CycloneDX 1.7 or SPDX 3.0.1) is a manufacturer artefact; sbom-location only records where the user can access it."
+items:
+  - point: "1"
+    fields: [manufacturer, trade-name, postal-address, email, website]
+    assertions: [A-CRA-01, A-CRA-13, A-CRA-14]
+    targets: [html, pdf, jsonld]
+  - point: "2"
+    fields: [single-point-of-contact, cvd-policy-url]
+    assertions: [A-CRA-02, A-CRA-03]
+    targets: [html, pdf, jsonld]
+  - point: "3"
+    fields: [product-name, product-type, unique-identification]
+    assertions: [A-CRA-04, A-CRA-15, A-CRA-16]
+    targets: [html, pdf, jsonld]
+  - point: "4"
+    fields: [intended-purpose, security-environment, essential-functionalities, security-properties]
+    assertions: [A-CRA-17, A-CRA-18, A-CRA-19, A-CRA-20]
+    targets: [html, pdf, jsonld]
+  - point: "5"
+    fields: [risk-circumstances]
+    assertions: [A-CRA-21]
+    targets: [html, pdf, jsonld]
+  - point: "6"
+    fields: [declaration-url]
+    assertions: [A-CRA-24]
+    targets: [jsonld]
+    applicable: optional
+  - point: "7"
+    fields: [technical-security-support, support-period-end]
+    assertions: [A-CRA-05, A-CRA-22]
+    targets: [html, pdf, jsonld]
+  - point: "8(a)"
+    fields: [instruction.topic=secure-use]
+    assertions: [A-CRA-08]
+    targets: [html, pdf]
+  - point: "8(b)"
+    fields: [instruction.topic=data-change]
+    assertions: [A-CRA-25]
+    targets: [html, pdf]
+  - point: "8(c)"
+    fields: [instruction.topic=security-updates]
+    assertions: [A-CRA-09]
+    targets: [html, pdf]
+  - point: "8(d)"
+    fields: [instruction.topic=secure-decommissioning]
+    assertions: [A-CRA-10]
+    targets: [html, pdf]
+  - point: "8(e)"
+    fields: [instruction.topic=automatic-updates-off]
+    assertions: [A-CRA-11]
+    targets: [html, pdf]
+  - point: "8(f)"
+    fields: [instruction.topic=integrator]
+    assertions: [A-CRA-12]
+    targets: [html, pdf]
+    applicable: conditional
+  - point: "9"
+    fields: [sbom-location]
+    assertions: [A-CRA-23]
+    targets: [jsonld]
+    applicable: optional
+  - point: "Art. 13"
+    fields: [availability-years]
+    assertions: [A-CRA-06]
+    targets: [jsonld]

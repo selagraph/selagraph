@@ -1,0 +1,93 @@
+# Projection template: Annex XIII data-point mapping for the Battery passport kit.
+# TEMPLATE ONLY — not a runnable engine target.
+# Adapter: https://github.com/selagraph/selagraph-rs/issues/149
+# The Commission "Digital Batteries Passport — data points by category"
+# guidance (2026) and the harmonised standards (EN 18216, 18219-18223,
+# 18239, 18246) fix the eventual field names, formats and access rules.
+status: template-only
+adapter: https://github.com/selagraph/selagraph-rs/issues/149
+source_model: dpp
+namespace: "https://www.selagraph.org/ns/dpp#"
+target: dpp
+access-defaults:
+  public: public
+  legitimate-interest: legitimate-interest
+  notified-body: notified-body
+  commission: commission
+points:
+  - point: "1(a)"
+    annex: "Annex VI Part A general battery information"
+    source: [manufacturer, model, category]
+    access: public
+  - point: "1(b)"
+    source: [material-composition, hazardous-substances, critical-raw-materials]
+    access: public
+  - point: "1(c)"
+    source: [carbon-footprint]
+    access: public
+    note: "Art. 7; the carbon-footprint format awaits an implementing act and is not filled/displayed as of 2027-02-18 per the Commission guidance."
+  - point: "1(d)"
+    source: [responsible-sourcing]
+    access: public
+    note: "Art. 52(3) due-diligence report"
+  - point: "1(e)"
+    source: [recycled-content]
+    access: public
+    note: "Art. 8(1)"
+  - point: "1(f)"
+    source: [renewable-content]
+    access: public
+  - point: "1(g)"
+    source: [rated-capacity]
+    access: public
+  - point: "1(h)"
+    source: [voltage]
+    access: public
+  - point: "1(i)"
+    source: [power-capability]
+    access: public
+  - point: "1(j)"
+    source: [expected-lifetime, reference-test]
+    access: public
+  - point: "1(k)"
+    source: [capacity-threshold]
+    access: public
+    applies-to: ev
+  - point: "1(l)"
+    source: [temperature-range]
+    access: public
+  - point: "1(m)"
+    source: [warranty]
+    access: public
+  - point: "1(n)"
+    source: [round-trip-efficiency]
+    access: public
+  - point: "1(o)"
+    source: [internal-resistance]
+    access: public
+  - point: "1(p)"
+    source: [c-rate]
+    access: public
+  - point: "1(q)"
+    source: [marking]
+    access: public
+    note: "Art. 13(4)-(5)"
+  - point: "1(r)"
+    source: [declaration-of-conformity]
+    access: public
+  - point: "1(s)"
+    source: [waste-information]
+    access: public
+    note: "Art. 74(1)(a)-(f)"
+  - point: "2"
+    source: [dismantling]
+    access: legitimate-interest
+    note: "Annex XIII point 2: detailed composition, part numbers/spare sources, dismantling information, cell count/layout, safety measures"
+  - point: "3"
+    source: []
+    access: notified-body
+    note: "Annex XIII point 3 test reports: not modelled yet"
+  - point: "4"
+    source: [individual-data]
+    access: legitimate-interest
+    note: "performance/durability, state of health, status, use data, state of charge"
