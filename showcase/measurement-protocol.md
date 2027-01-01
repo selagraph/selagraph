@@ -6,6 +6,12 @@ It is used by the `rice.sel` case study
 programme ([../programs/design-partners.md](../programs/design-partners.md)).
 A number without its run artefact is not reportable.
 
+The internal readiness smoke run on engine 0.0.21 (3 kits, 8 targets, 527-case
+suite, 29 proposed cases, 4 seeded errors) is recorded in
+[measurements/2027-01-01-engine-0.0.21-internal-readiness](measurements/2027-01-01-engine-0.0.21-internal-readiness/README.md)
+and summarised in [../programs/readiness-evidence.md](../programs/readiness-evidence.md).
+It is **not** a benchmark, partner result or published case study (§9).
+
 ## 1. Record the environment
 
 - Engine version and commit (`selagraph --version`; git `rev-parse HEAD` of
@@ -26,7 +32,9 @@ A number without its run artefact is not reportable.
 
 ## 3. Commands to time
 
-From the recorded working directory, per target:
+From the recorded working directory, per target (engine 0.0.21; check the
+target list with `selagraph help project` for the exact targets of the
+recorded engine version):
 
 ```sh
 selagraph check <input>
@@ -35,11 +43,20 @@ selagraph project <input> --target jsonld
 selagraph project <input> --target html
 selagraph project <input> --target pdf
 selagraph project <input> --target json
+selagraph project <input> --target niso-sts   # adapter target; record fidelity status
+selagraph project <input> --target jats       # adapter target; record fidelity status
+selagraph project <input> --target iirds      # adapter target; record fidelity status
+selagraph project <input> --target aas-json   # adapter target; record fidelity status
 selagraph test --conformance testsuite/
 ```
 
-Use `render --target pdf` for the PDF (the PDF target has no stream). Record
-any extra flags and target names exactly.
+For the kit examples the input is imported by path (`use <kit> from
+"model.selm"`), so no registry is needed; the three kits are machinery,
+battery passport and CRA. A target that is an interoperability adapter is
+recorded as such: running without error is not a fidelity or compliance claim
+unless the loss/equivalence criteria and the kit mapping are checked. Use
+`render --target pdf` for the PDF source-map flow (the PDF target has no
+stream). Record any extra flags and target names exactly.
 
 ## 4. Runs and timing
 
@@ -76,6 +93,19 @@ any extra flags and target names exactly.
    latency in seconds.
 4. Keep the seeded inputs and outputs in the artefact directory.
 
+Codes verified on engine 0.0.21 in the internal readiness smoke (machinery
+kit example; see [../programs/readiness-evidence.md](../programs/readiness-evidence.md) §5):
+
+| Seed | Expected and observed code |
+|---|---|
+| Missing required slot (deleted `designation`) | `SG-Type-002` |
+| Enum value outside the permitted list | `SG-Type-004` |
+| False document assertion (`retention-years: 9`) | `SG-Eval-002` |
+| Unresolved reference in an assertion | `SG-Ref-001` |
+
+The code-check is a smoke; a seeded-error **rate** still requires the full
+seeded set, false-positive count and first-diagnostic latency.
+
 ## 7. Retrieval measurement (P3 partners)
 
 For a knowledge/agent partner, the comparison is two arms on the same fixed
@@ -88,21 +118,43 @@ anonymized equivalent). Do not pool results across models or partners.
 ## 8. Artefact layout
 
 ```text
-measurements/<date>-<engine>-<corpus>/
-  environment.json          engine, commit, OS, CPU, RAM, registry commit
-  inputs.sha256
-  commands.txt
-  runs.csv                  one row per run
-  loss-report.txt
+showcase/measurements/<date>-<engine>-<corpus>/
+  README.md                 what was run, environment, limits, not-a-claim statement
+  environment.json          engine, binary sha256, commit, OS, CPU, RAM, suite commit
+  inputs.sha256             sha256 of every input file
+  commands.txt              commands exactly as run
+  runs.csv                  one row per run (target, run, exit, seconds, bytes, sha256, ...)
+  checks.csv                check / matrix results (when applicable)
   seeded-errors.csv         when applicable
-  outputs/                  output files or their hashes
-  results.json              the summary that a page quotes
+  loss-report.txt           every `loss:` line, or the statement that none was emitted
+  provenance.txt            when a provenance smoke is run
+  outputs/                  output files or their hashes (runs.csv / results.json)
+  results.json              the summary that a page quotes; kind = internal-readiness-smoke
+                            or partner-result; names the runs.csv rows it summarises
 ```
 
-`results.json` names the `runs.csv` rows it summarises; every quoted number
-appears there.
+Every quoted number appears in `results.json` and names the `runs.csv` rows
+it summarises. An artefact that is not a partner result or benchmark sets
+`"kind": "internal-readiness-smoke"`, `"not_a_benchmark": true`,
+`"not_a_partner_result": true`, `"not_published": true`.
 
-## 9. Reporting rules
+## 9. Internal readiness smoke vs reported result
+
+- An **internal readiness smoke** (for example
+  [measurements/2027-01-01-engine-0.0.21-internal-readiness](measurements/2027-01-01-engine-0.0.21-internal-readiness/README.md))
+  shows that checks, projections, the conformance suite or seeded diagnostics
+  run on the repository's own sample documents. It is not a benchmark, not a
+  partner result, not a published case study, and must not be quoted as
+  "measured performance".
+- A **partner result** requires a signed scope note, baseline, corpus and
+  consent, the protocol runs (§4–§7), a complete artefact and the owner's
+  approval of the exact public text recorded under
+  [../programs/decisions/](../programs/decisions/README.md).
+- A **benchmark** additionally requires the owner-selected baseline workflow
+  and reference hardware (§10), same-scope comparison and the published
+  report.
+
+## 10. Reporting rules
 
 - State engine version, commit, hardware and method with every number.
 - Report the comparison baseline with the same care as Selagraph results
@@ -113,9 +165,14 @@ appears there.
   recorded inputs and compare the hash.
 - Device/OS builds differ; the report records the environment so the reader
   knows the scope.
+- Publication, partner names, quotes and logos require partner written consent
+  and the owner's approval of the exact text.
 
-## 10. Owner decisions
+## 11. Owner decisions
 
 Which baseline to compare, what hardware is the reference, and whether/when a
 result is published are the owner's decisions (publication requires owner
-approval).
+approval recorded under
+[../programs/decisions/](../programs/decisions/README.md)). No case study,
+partner result or benchmark is published merely because an internal smoke
+artefact exists.

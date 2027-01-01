@@ -1,0 +1,5 @@
+seed,mutation,base_input,expected_code,observed_code,exit,diagnostic_count
+missing-slot,deleted the required slot line designation,compliance-kits/machinery-2023-1230/example.sel,SG-Type-002,SG-Type-002,1,1
+enum,changed code manufacturer-details to not-a-code,compliance-kits/machinery-2023-1230/example.sel,SG-Type-004,SG-Type-004,1,1
+assertion,changed retention-years 10 to 9 (false assertion),compliance-kits/machinery-2023-1230/example.sel,SG-Eval-002,SG-Eval-002,1,1
+ref,appended assert #no-such-anchor != nil,compliance-kits/machinery-2023-1230/example.sel,SG-Ref-001,SG-Ref-001,1,1

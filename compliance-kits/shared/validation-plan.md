@@ -1,8 +1,9 @@
 # Conformance and validation cases plan
 
-The kits' conformance cases are **proposed**, not in the suite. The 508-case
-suite in `selagraph/testsuite` (16 documents, including 23 canonical LML /
-profile interchange cases) is unchanged. This file records the case plan, the
+The kits' conformance cases are **proposed**, not in the suite. The 527-case
+suite in `selagraph/testsuite` at `1d69270` (16 documents: the 15
+specification documents plus the interchange class; 25 samples, 12
+interchange fixtures) is unchanged. This file records the case plan, the
 case format, the gate rules and the cross-repo changes needed to land it.
 
 ## 1. Proposed suite document
@@ -91,39 +92,45 @@ engine output when the case is assembled, not written by hand.
    see [selagraph/docs#60](https://github.com/selagraph/docs/issues/60).
 2. `selagraph/testsuite`: add `compliance` to `manifest.yaml`; copy the three
    case files to `cases/compliance/`; copy the kit models to
-   `fixtures/compliance/<kit>/model.selm`; run `tools/validate.py`; the suite
-   count becomes 508 + N (23 + the interchange cases unchanged).
+   `fixtures/compliance/<kit>/model.selm`; add the compliance clauses/SHALL
+   entries the traceability gate requires; run `tools/validate.py`; the suite
+   count becomes 527 + N (25 samples and 12 interchange fixtures unchanged).
 3. `selagraph/selagraph-models` (optional, independent): publish the models in
-   the registry ([selagraph-models#4](https://github.com/selagraph/selagraph-models/issues/4));
-   the fixtures remain the suite's copy either way.
+   the registry (the released suite registry at `1d69270` has the standard
+   models, not the kit modules); the fixtures remain the suite's copy either
+   way.
 4. `selagraph/selagraph-rs` / runtimes: nothing needed for the `diagnose` and
-   `evaluate` cases; the `project` cases expect engine 0.0.19's JSON-LD shape.
-   iiRDS/AAS/DPP projection cases wait for
-   [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149).
+   `evaluate` cases; the `project` cases expect engine 0.0.21's JSON-LD shape
+   (the kit expected bytes in `cases.proposed.yaml` were generated on
+   0.0.19; re-confirm on the landing engine). The iiRDS/AAS/DPP projection
+   cases wait for kit-specific fidelity measurement and a `dpp` payload
+   target.
 
 ## 5. Validation performed for this proposal
 
-- The three `cases.proposed.yaml` files were validated against the R8 case
-  schema (`testsuite/schema/case.schema.json`) and the gate's id/clause rules.
-- A scratch suite (a copy of `selagraph/testsuite` main with `compliance`
-  added and the kit models copied under `fixtures/compliance/`, never
-  committed to the testsuite repository) was run on 2027-01-01:
-  - `python3 tools/validate.py`: **537 cases, 25 samples, 12 interchange
-    fixtures, 0 problems** (508 existing + 29 proposed).
-  - `selagraph test --conformance .` (engine 0.0.19): **0 failed, 537
-    passed**; the 29 proposed compliance cases pass in a mini-suite too
-    (0 failed, 29 passed).
-- Model and example checks with engine 0.0.19: `selagraph check example.sel`
+- On 2027-01-01, engine 0.0.21 (binary sha256 `0aa30b55…`): the 29 proposed
+  cases pass in a scratch mini-suite (`selagraph test --conformance .`:
+  **0 failed, 29 passed**); the released 527-case suite passes (0 failed, 527
+  passed; `tools/validate.py`: 527 cases, 25 samples, 12 interchange fixtures,
+  0 problems). The suite validator was not run on the mini-suite because the
+  traceability gate requires compliance clauses in `traceability/clauses.yaml`
+  and `shall.yaml` — a testsuite change (see §4).
+- Model and example checks with engine 0.0.21: `selagraph check example.sel`
   exits 0 for all three kits; `selagraph check obligations.sel` exits 1 and
-  reports `SG-Profile-004` (machinery 6, battery 6, CRA 7 delegated
+  reports `SG-Profile-004` only (machinery 6, battery 6, CRA 7 delegated
   constructs), as specified.
-- The project cases' expected JSON-LD bytes were generated from the engine
-  output (not hand-written).
+- The project cases' expected JSON-LD bytes were generated from the 0.0.19
+  engine output (not hand-written); re-confirm them on the landing engine.
+- Raw evidence and commands:
+  [../../showcase/measurements/2027-01-01-engine-0.0.21-internal-readiness](../../showcase/measurements/2027-01-01-engine-0.0.21-internal-readiness/README.md)
+  and [../../programs/readiness-evidence.md](../../programs/readiness-evidence.md).
 
 ## 6. What is not covered yet
 
-- iiRDS/H, AAS and DPP payload projection cases: the targets do not exist
-  (template-only until [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149)).
+- Kit-specific iiRDS/H, AAS and DPP payload projection fidelity: engine 0.0.21
+  has generic `iirds` and `aas-json` targets (they run deterministically on
+  the kit examples) but no `dpp` target, and content fidelity to the kit
+  templates is not measured.
 - Primmel verdict/evidence semantics: no evaluator adapter; the delegation
   boundary is tested by the `SG-Profile-004` cases only.
 - Canonical LML interchange cases for the kit models (canonical export /

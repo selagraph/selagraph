@@ -1,0 +1,89 @@
+# Internal readiness smoke — engine 0.0.21 — commands run 2027-01-01
+#
+# Environment: see environment.json. The engine binary is the 0.0.21 binary
+# with sha256 0aa30b5550a1d512a3d2904a3fd5f70f9c634ccd4006f025c086186580a9b508.
+# Paths below assume the repository root (this branch at 49c8761) and
+# SELAGRAPH=/private/tmp/sg-cli-0.0.21/selagraph.
+#
+# The 527-case suite was extracted read-only from selagraph/testsuite at the
+# commit the engine release pins:
+#   git -C testsuite archive 1d69270dc4437fdc180a4d8fcee6c7911d780741 | tar -x -C /tmp/suite-0.0.21
+
+$ $SELAGRAPH --version
+selagraph 0.0.21
+
+# ---- Kit example checks (all three kits) ----
+$ $SELAGRAPH check compliance-kits/machinery-2023-1230/example.sel
+exit 0, no diagnostics
+$ $SELAGRAPH check compliance-kits/battery-passport-2023-1542/example.sel
+exit 0, no diagnostics
+$ $SELAGRAPH check compliance-kits/cra-2024-2847/example.sel
+exit 0, no diagnostics
+
+# ---- Kit obligation checks (all three kits) ----
+$ $SELAGRAPH check compliance-kits/machinery-2023-1230/obligations.sel
+exit 1, 6 x SG-Profile-004 (preserved and delegated), no other diagnostic
+$ $SELAGRAPH check compliance-kits/battery-passport-2023-1542/obligations.sel
+exit 1, 6 x SG-Profile-004 (preserved and delegated), no other diagnostic
+$ $SELAGRAPH check compliance-kits/cra-2024-2847/obligations.sel
+exit 1, 7 x SG-Profile-004 (preserved and delegated), no other diagnostic
+
+# ---- Projection matrix declared by each kit model ----
+$ $SELAGRAPH matrix compliance-kits/machinery-2023-1230/example.sel
+12 rows (4 targets x 3 classes)
+$ $SELAGRAPH matrix compliance-kits/battery-passport-2023-1542/example.sel
+16 rows (4 targets x 4 classes)
+$ $SELAGRAPH matrix compliance-kits/cra-2024-2847/example.sel
+8 rows (4 targets x 2 classes)
+
+# ---- Projections, two runs each (runs.csv), 8 targets x 3 kits x 2 ----
+$ $SELAGRAPH project compliance-kits/<kit>/example.sel --target <html|pdf|json|jsonld|niso-sts|jats|iirds|aas-json> > out
+# for each of the 3 kits and 8 targets, run twice; compare sha256; capture stderr
+# results: 48 runs, 0 failures, 24/24 identical hash pairs, 0 stderr bytes,
+#          0 `loss:` lines (see runs.csv and loss-report.txt)
+
+# ---- Conformance suite (527 cases, commit 1d69270) ----
+$ cd /tmp/suite-0.0.21 && python3 tools/validate.py
+527 cases, 25 samples, 12 interchange fixtures, 0 problems
+$ $SELAGRAPH test --conformance . --class reader
+0 failed, 25 passed
+$ $SELAGRAPH test --conformance . --class evaluator
+0 failed, 49 passed
+$ $SELAGRAPH test --conformance . --class validator
+0 failed, 114 passed
+$ $SELAGRAPH test --conformance . --class projector
+0 failed, 151 passed
+$ $SELAGRAPH test --conformance . --class engine
+0 failed, 527 passed
+
+# ---- Proposed compliance cases (29) in a scratch mini-suite ----
+# Mini-suite: manifest with documents: [compliance]; cases/compliance/{machinery,battery-passport,cra}.yaml
+# copied from compliance-kits/<kit>/cases.proposed.yaml; fixtures/compliance/{machinery,dpp,cra}/model.selm
+# copied from compliance-kits/<kit>/model.selm.
+$ cd /tmp/mini-compliance-0.0.21 && $SELAGRAPH test --conformance .
+class: engine
+0 failed, 29 passed
+
+# ---- Seeded-error smoke (machinery kit, scratch copies in /tmp/gtm-seeds) ----
+# seed 1: delete the line `designation: ...` (required slot)
+$ $SELAGRAPH check /tmp/gtm-seeds/missing-slot.sel
+exit 1, SG-Type-002 (1)
+# seed 2: change `code: manufacturer-details` to `code: not-a-code`
+$ $SELAGRAPH check /tmp/gtm-seeds/enum.sel
+exit 1, SG-Type-004 (1)
+# seed 3: change `retention-years: 10` to `retention-years: 9` (false assertion)
+$ $SELAGRAPH check /tmp/gtm-seeds/assertion.sel
+exit 1, SG-Eval-002 (1)
+# seed 4: append `assert #no-such-anchor != nil`
+$ $SELAGRAPH check /tmp/gtm-seeds/ref.sel
+exit 1, SG-Ref-001 (1)
+
+# ---- Provenance create/verify (engine 0.0.21 capability, unsigned) ----
+$ $SELAGRAPH provenance create compliance-kits/battery-passport-2023-1542/example.sel \
+    --target jsonld --out /tmp/gtm-evidence/prov-battery.jsonld \
+    --manifest /tmp/gtm-evidence/prov-battery.manifest.json
+exit 0
+$ $SELAGRAPH provenance verify /tmp/gtm-evidence/prov-battery.manifest.json \
+    --projection /tmp/gtm-evidence/prov-battery.jsonld \
+    --document compliance-kits/battery-passport-2023-1542/example.sel
+exit 0, valid=true, signature_verified=null (manifest unsigned)

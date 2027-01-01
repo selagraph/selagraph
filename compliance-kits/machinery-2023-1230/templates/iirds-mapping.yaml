@@ -1,5 +1,5 @@
 # Projection template: iiRDS / iiRDS-H mapping for the Machinery kit.
-# TEMPLATE ONLY — not a runnable engine target.
+# TEMPLATE ONLY — mapping plan; engine 0.0.21 has a generic `iirds` target whose fidelity to this template is unmeasured.
 # Adapter: https://github.com/selagraph/selagraph-rs/issues/149
 # Target vocabulary: iiRDS (http://iirds.tekom.de/iirds#), iiRDS/H, IEC 63485.
 # Verify every class and property IRI against the published ontology version
@@ -10,7 +10,7 @@ source_model: machinery
 namespace: "https://www.selagraph.org/ns/machinery#"
 target: iiRDS
 notes:
-  - "No iirds target exists in engine 0.0.19; project --target iirds reports SG-Unresolved-006."
+  - "Engine 0.0.21 provides a generic `iirds` target that runs on example.sel; this mapping template remains a plan and content fidelity is not measured."
   - "iiRDS 1.3 and the iec 63485 edition are 2027 work items; pin the version in the adapter."
   - "The iiRDS InformationUnit classes are Package, Document, Topic and Fragment; annotate with instances, not the abstract InformationUnit."
 mapping:

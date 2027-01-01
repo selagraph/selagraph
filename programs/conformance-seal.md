@@ -21,10 +21,11 @@ Existing infrastructure it builds on:
 
 - **R8 conformance classes** (cumulative): `reader`, `evaluator`,
   `validator`, `projector`, `engine`.
-- **The suite** (`selagraph/testsuite`): 508 cases in 16 documents, including
-  23 canonical LML / profile interchange cases in 7 clause files; cumulative
-  class counts at the 0.0.19 edition: reader 18, evaluator 38, validator 101,
-  projector 137, engine 508.
+- **The suite** (`selagraph/testsuite`): 527 cases at suite commit `1d69270`
+  (16 documents, 25 samples, 12 interchange fixtures); cumulative class counts
+  on engine 0.0.21: reader 25, evaluator 49, validator 114, projector 151,
+  engine 527 (the earlier 0.0.19 edition was 508 cases: reader 18, evaluator
+  38, validator 101, projector 137, engine 508).
 - **The runner**: `selagraph test --conformance <dir> --class <class>`; the
   gate `testsuite/tools/validate.py` runs before the runner.
 - **The class mapping** is defined by R8; the `canonical` kind belongs to the
@@ -77,12 +78,12 @@ A small JSON record plus a badge image, stored in the implementing repo and
   "seal": "selagraph-compatible",
   "level": "engine",
   "implementation": "selagraph-rs",
-  "engine_version": "0.0.19",
+  "engine_version": "0.0.21",
   "commit": "<sha>",
   "spec_edition": 5,
-  "suite": { "version": "<suite version>", "cases": 508, "interchange_cases": 23 },
-  "classes": { "reader": 18, "evaluator": 38, "validator": 101, "projector": 137, "engine": 508 },
-  "result": { "passed": 508, "failed": 0 },
+  "suite": { "version": "<suite version>", "cases": 527, "interchange_cases": 23 },
+  "classes": { "reader": 25, "evaluator": 49, "validator": 114, "projector": 151, "engine": 527 },
+  "result": { "passed": 527, "failed": 0 },
   "platform": "<os/arch>",
   "date": "YYYY-MM-DD",
   "verified_by": "self | maintainer | owner"

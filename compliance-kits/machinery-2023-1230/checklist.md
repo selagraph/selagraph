@@ -9,8 +9,8 @@ force governs. Column meanings:
 - **Model / assertion** — the class, slot, model constraint or document
   assertion that carries the requirement.
 - **Projection / template** — where the requirement is projected; `runs today`
-  means engine 0.0.19 serves the target, `template` means the mapping is a
-  plan pending [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149).
+  means engine 0.0.21 serves the target (kit-specific adapter mappings are
+  unmeasured), `template` means the mapping is a plan.
 - **Case** — the proposed R8 case in `cases.proposed.yaml` (`compliance/machinery/NNN`).
 - **Status** — see the vocabulary in [../README.md](../README.md#shared-status-vocabulary).
 
@@ -73,10 +73,10 @@ production profile can mark an item with the `applicable` slot.
 | Requirement | Artifact | Status |
 |---|---|---|
 | Executable obligations delegated to Primmel | `obligations.sel` — `primmel.requirement`, `primmel.limit`, `primmel.conformance-test`; `SG-Profile-004` | Profile-preserved |
-| Provenance / authenticity | Extension 7 `security.chain-anchor`; [../shared/provenance.md](../shared/provenance.md) | Runs today (anchor and verify-chain); signed manifest pending [selagraph-rs#151](https://github.com/selagraph/selagraph-rs/issues/151) |
-| iiRDS/H handover and AAS handover documentation | [projections.md](projections.md), `templates/iirds-mapping.yaml`, `templates/aas-mapping.yaml` | Template only — [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) |
-| Conformance cases in the suite | `cases.proposed.yaml`; [../shared/validation-plan.md](../shared/validation-plan.md) | Proposed — needs a testsuite PR and a specification clause |
-| Kit model in the registry | `model.selm` (proposed module `machinery`) | Proposed — [selagraph-models#4](https://github.com/selagraph/selagraph-models/issues/4) |
+| Provenance / authenticity | Extension 7 `security.chain-anchor`; [../shared/provenance.md](../shared/provenance.md) | Runs today (anchor and verify-chain); engine 0.0.21 `provenance create`/`verify` available (unsigned smoke only, no signed manifest claimed) |
+| iiRDS/H handover and AAS handover documentation | [projections.md](projections.md), `templates/iirds-mapping.yaml`, `templates/aas-mapping.yaml` | Engine 0.0.21 generic targets (`iirds`, `aas-json`) run deterministically; kit mapping templates remain plans, fidelity unmeasured |
+| Conformance cases in the suite | `cases.proposed.yaml`; [../shared/validation-plan.md](../shared/validation-plan.md) | Proposed — 29 cases pass in a scratch mini-suite on 0.0.21; needs a testsuite PR and a specification clause |
+| Kit model in the registry | `model.selm` (proposed module `machinery`) | Proposed — not in the released suite registry at `1d69270` |
 
 ## Owner decisions
 

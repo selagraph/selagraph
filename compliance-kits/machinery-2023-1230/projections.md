@@ -1,5 +1,11 @@
 # Machinery kit — projections and templates
 
+Engine 0.0.21 update: the engine provides generic interoperability targets
+`iirds` and `aas-json`; both run deterministically on `example.sel` (exit 0,
+no emitted `loss:` lines) but the kit-specific mapping templates below remain
+plans and content fidelity is not measured. There is no `dpp` target. See
+[../../programs/readiness-evidence.md](../../programs/readiness-evidence.md).
+
 ## Target status
 
 | Requirement / content | Target | Projection | Status |
@@ -8,12 +14,14 @@
 | Printable/downloadable instruction set (Art. 10(7)(b)) | `pdf` | `document.document` pdf (Extension 3; deterministic pages) | **Runs today** — `selagraph project example.sel --target pdf` |
 | Machine-readable instruction data | `json` | node/flattening target | **Runs today** |
 | Linked-data instruction data | `jsonld` | JSON-LD projection (Extension 3) with the `machinery:` context | **Runs today** |
-| iiRDS / iiRDS-H handover package (IEC 63485 target) | `iirds` (proposed) | template — `templates/iirds-mapping.yaml` | **Template only** — no `iirds` target in engine 0.0.19; [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) |
-| AAS Handover Documentation (IDTA 02004) | `aas` (proposed) | template — `templates/aas-mapping.yaml` | **Template only** — [selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149) |
+| iiRDS / iiRDS-H handover package (IEC 63485 target) | `iirds` | generic adapter target (`project --target iirds`) + template — `templates/iirds-mapping.yaml` | **Engine 0.0.21 target runs**; kit mapping template is a plan, fidelity unmeasured |
+| AAS Handover Documentation (IDTA 02004) | `aas-json` | generic adapter target (`project --target aas-json`) + template — `templates/aas-mapping.yaml` | **Engine 0.0.21 target runs**; kit mapping template is a plan, fidelity unmeasured |
 
-`selagraph project example.sel --target iirds` and `--target aas` report
-`SG-Unresolved-006` (unknown target) on engine 0.0.19. The templates are
-mapping plans for the adapter work, not runnable projections.
+On engine 0.0.19 `selagraph project example.sel --target iirds` and
+`--target aas` reported `SG-Unresolved-006` (unknown target). Engine 0.0.21
+provides `iirds` and `aas-json` (the target name is `aas-json`, not `aas`);
+they are generic adapters — the templates are mapping plans and content
+fidelity is not measured.
 
 The model declares its projection rows in `profile machinery`:
 
@@ -30,7 +38,7 @@ profile machinery {
 
 ## Running the projections today
 
-From this directory (engine 0.0.19):
+From this directory (engine 0.0.21):
 
 ```sh
 selagraph check example.sel
@@ -118,6 +126,6 @@ that data shape; the Machinery kit does not emit a DPP payload today.
 
 - Which iiRDS version (1.3 / iiRDS-H / IEC 63485) and which AAS submodel
   version the adapter targets.
-- Whether to add a `iirds` / `aas` projection declaration to the kit model
-  once the adapters exist.
+- Whether to add `iirds` / `aas-json` projection declarations to the kit model
+  once their content fidelity is measured.
 - Any external publication of rendered examples.

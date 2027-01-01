@@ -8,6 +8,14 @@ smoke run at the end was made on engine 0.0.19 and records its method. Any
 publication (site page, blog, conference) requires the owner's prior
 approval; no external claim or liaison is made here.
 
+The engine 0.0.21 internal readiness smoke (kit examples, 527-case suite,
+seeded diagnostics) is in
+[measurements/2027-01-01-engine-0.0.21-internal-readiness](measurements/2027-01-01-engine-0.0.21-internal-readiness/README.md)
+and [../programs/readiness-evidence.md](../programs/readiness-evidence.md). It
+is not a `rice.sel` measurement and not a published case study. The report
+template is [case-study-template.md](case-study-template.md); publication is
+owner-gated ([../programs/owner-approval-checklist.md](../programs/owner-approval-checklist.md)).
+
 Implements the flagship case-study part of
 [selagraph/selagraph#34](https://github.com/selagraph/selagraph/issues/34).
 
@@ -44,8 +52,13 @@ The published case study uses the **docs** copy, not the design-repo copy.
 
 ## 3. The workflow
 
-Prerequisites: engine 0.0.19, a checkout of `selagraph/docs` and of
-`selagraph/selagraph-models` (registry). Record the commit of each.
+Prerequisites: engine 0.0.21 (the smoke measurement 0 below was recorded on
+0.0.19 and kept as historical), a checkout of `selagraph/docs` and of
+`selagraph/selagraph-models` (registry). Record the commit of each. On the
+released 527-case suite registry the `math` model is missing, so `use math`
+reports `SG-Model-001`; re-run these commands on `rice.sel` only once that
+registry gap is closed and record the result per
+[measurement-protocol.md](measurement-protocol.md).
 
 ```sh
 # Check the reference document against its imported models
@@ -57,7 +70,9 @@ selagraph matrix samples/rice.sel
 # Evaluate and print the graph
 selagraph evaluate samples/rice.sel
 
-# Projections that run on engine 0.0.19
+# Projections that run on engine 0.0.21 (smoke measurement 0 below was 0.0.19;
+# engine 0.0.21 also has niso-sts, jats, dita, s1000d, iirds, aas-json,
+# linkml, shacl, owl and xliff targets -- fidelity unmeasured)
 selagraph project samples/rice.sel --target html  > out/rice.html
 selagraph project samples/rice.sel --target pdf   > out/rice.pdf
 selagraph project samples/rice.sel --target jsonld > out/rice.jsonld
@@ -78,9 +93,10 @@ selagraph test --conformance testsuite/
 Notes:
 
 - The `xml` target in the engine is the generic node XML, **not** NISO STS or
-  JATS. Those are pending adapters
-  ([selagraph-rs#149](https://github.com/selagraph/selagraph-rs/issues/149));
-  the mapping design is in [standards-alignment.md](standards-alignment.md).
+  JATS. Engine 0.0.21 provides separate `niso-sts` and `jats` adapter targets
+  (merged with selagraph-rs#149); they run on the kit examples but their
+  fidelity on `rice.sel` is not measured; the mapping design is in
+  [standards-alignment.md](standards-alignment.md).
 - `project --target pdf` is the deterministic paged projection; `render
   --target pdf` writes the file and source map. Use the command recorded in
   the measurement artefact.
@@ -113,9 +129,9 @@ first-diagnostic latency.
 | `json` | wire shape of the graph | **Runs today** | record losses (if any) |
 | `rxl` | resolution / cross-reference list target | **Runs today** | record losses (if any) |
 | `lml` | wire-form LML target (not the canonical export) | **Runs today** | record losses; canonical LML export is `selagraph export` |
-| NISO STS / JATS | standards XML publication | **Not implemented** — #149 | alignment table only; no output claimed |
-| iiRDS/H | handover package | **Not implemented** — #149 | kit templates only |
-| AAS | handover / DPP submodel | **Not implemented** — #149 | kit templates only |
+| NISO STS / JATS | standards XML publication | **Engine 0.0.21 target runs** on kit examples ([readiness evidence](../programs/readiness-evidence.md)); `rice.sel` run pending the `math` registry gap; no output/loss claim for rice | alignment table only; fidelity not measured |
+| iiRDS/H | handover package | **Engine 0.0.21 `iirds` target runs** on kit examples; kit mapping template remains a plan and fidelity is not measured | template only; no rice claim |
+| AAS | handover / DPP submodel | **Engine 0.0.21 `aas-json` target runs** on kit examples; kit mapping template remains a plan, fidelity not measured; no DPP payload target | template only; no rice claim |
 
 Whatever loss report the engine prints is recorded verbatim in the artefact
 (`loss-report.txt`). "Zero unexplained loss" is the pass condition (roadmap
@@ -135,11 +151,13 @@ Using [measurement-protocol.md](measurement-protocol.md):
    stated for cross-target checks (same node ids and text in document order).
 4. **Seeded errors**: the seeded error set above; caught/missed/false
    positives; first-diagnostic latency.
-5. **Baseline comparison** (when the owner chooses one,
-   [selagraph-rs#153](https://github.com/selagraph/selagraph-rs/issues/153)):
+5. **Baseline comparison** (when the owner chooses one;
+   [selagraph-rs#153](https://github.com/selagraph/selagraph-rs/issues/153)
+   merged the engine benchmark tooling/report in 0.0.21):
    the same scope in the incumbent workflow (e.g. AsciiDoc/Metanorma build,
    DITA-OT, Typst), same hardware and units, or explicitly labelled as
-   partner-reported. Not run yet; no baseline numbers are claimed.
+   partner-reported. Not run yet in this repository; no baseline numbers are
+   claimed.
 
 ### Smoke measurement 0
 
@@ -178,6 +196,16 @@ output figures demonstrate the workflow end to end. The `matrix` finding
 (empty with the default load; `math` unresolved with the registry set) is a
 reported gap to fix, not a result.
 
+**Engine 0.0.21 note (2027-01-01).** Engine 0.0.21 adds the interoperability
+adapter targets and provenance create/verify; the internal readiness smoke on
+the compliance-kit examples is recorded in
+[measurements/2027-01-01-engine-0.0.21-internal-readiness](measurements/2027-01-01-engine-0.0.21-internal-readiness/README.md).
+No `rice.sel` measurement on 0.0.21 exists yet: the released suite registry at
+`1d69270` has no `math` model, so the suite `samples/rice.sel` reports
+`SG-Model-001` for `math`. Re-run the workflow above once that gap is closed;
+publication remains owner-gated ([case-study-template.md](case-study-template.md),
+[../programs/decisions/](../programs/decisions/README.md)).
+
 ## 7. The published narrative (outline)
 
 1. **Problem.** A standards document is authored once and published to many
@@ -191,20 +219,26 @@ reported gap to fix, not a result.
 3. **Evidence.** The workflows in §3 run on the reference document; the
    measurements in §6 report timings, determinism, loss and seeded-error
    detection; the conformance suite run is recorded.
-4. **Limits.** NISO STS/JATS, iiRDS/H and AAS adaptations are pending (#149);
-   the benchmark baseline is pending (#153); the case study is a single
+4. **Limits.** NISO STS/JATS, iiRDS/H and AAS are engine 0.0.21 adapter
+   targets but their fidelity on `rice.sel` is not measured and there is no
+   DPP payload target; the benchmark baseline is pending (#153 merged in
+   0.0.21; no partner baseline measured); the case study is a single
    document, not a field study.
-5. **Next.** The adapters, the benchmark, design-partner results
-   ([../programs/design-partners.md](../programs/design-partners.md)),
+5. **Next.** The fidelity measurement on `rice.sel`, the design-partner
+   results ([../programs/design-partners.md](../programs/design-partners.md)),
    and the Edition 1.0 freeze ([selagraph/docs#56](https://github.com/selagraph/docs/issues/56)).
 
 ## 8. What still has to happen
 
-- Run and record the measurements (benchmark #1, selagraph-rs#153).
-- Implement the NISO STS/JATS adapter (#149) to add the standards XML column
-  to the projections table with its loss report.
+- Re-run and record the measurements on engine 0.0.21 once the `math` model
+  is in the registry (the 0.0.19 smoke above stays historical; the 0.0.21
+  internal readiness smoke covers the kit examples only).
+- Measure the engine 0.0.21 NISO STS / JATS adapter fidelity on `rice.sel` and
+  add the loss/equivalence notes; adapter targets now exist, fidelity is not
+  yet measured.
 - Publish the case study page only after owner approval; the page cites this
-  file and the measurement artefact.
+  file, the measurement artefact and a completed
+  [case-study-template.md](case-study-template.md). No publication is approved.
 
 ## 9. Owner decisions
 
