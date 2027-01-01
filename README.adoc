@@ -14,6 +14,30 @@ tracked by https://github.com/selagraph/selagraph/issues/32[selagraph/selagraph#
 The canonical LML interchange program between Selagraph and Primmel is tracked
 by https://github.com/selagraph/selagraph/issues/38[selagraph/selagraph#38].
 
+== 2027 programme artifacts
+
+The 2027 programme child issues have their documentation and artifact
+directories in this repository:
+
+* link:compliance-kits/README.md[2027 compliance kits] — EU Machinery
+  Regulation 2023/1230 digital instructions, Battery passport / DPP
+  (Reg. 2023/1542 Annex XIII) and CRA Annex II user information: canonical
+  LML models, assertion catalogues, projection templates and checklists,
+  working examples, and the proposed conformance-case plan
+  (https://github.com/selagraph/selagraph/issues/33[selagraph/selagraph#33]);
+* link:showcase/README.md[standards-as-code showcase] — ISO SMART / NISO STS
+  alignment, the required adapters, and the flagship `rice.sel` case study
+  and measurement plan
+  (https://github.com/selagraph/selagraph/issues/34[selagraph/selagraph#34]);
+* link:programs/README.md[design-partner and engagement programmes] —
+  design-partner criteria, onboarding kit, metrics and the public proof plan,
+  governance/RFC, the conformance seal and the owner-approved engagement plan
+  (https://github.com/selagraph/selagraph/issues/35[selagraph/selagraph#35],
+  https://github.com/selagraph/selagraph/issues/36[selagraph/selagraph#36]).
+
+These are proposals and artifacts for owner review. Every external action
+(post, talk, briefing, liaison, filing) requires the owner's prior approval.
+
 The sections below preserve the original design statement of the project
 (first written as "`Imaginary Textual`"), from which Selagraph's goals and
 principles are drawn.
