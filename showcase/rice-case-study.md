@@ -169,6 +169,7 @@ not a comparison.
 | `selagraph matrix` rows | **0** rows (`[]`): with no registry the imported models contribute no projection declarations; with `SELAGRAPH_REGISTRY` set to the model registry, `use math` does not resolve (`SG-Model-001`) because the registry has no `math` model — recorded as a gap, not hidden |
 | Loss lines | none printed on stderr for the targets above |
 | `lml` target | exit 0; 58,603 bytes |
+| Canonical LML export (`selagraph export samples/rice.sel`) | exit 0; 59,338 bytes, begins `lml "1.0"` |
 
 **Caveats.** The engine binary was a debug build and the machine was under
 heavy concurrent build load (user CPU about 0.6 s per command; wall times
