@@ -1,0 +1,68 @@
+lml "1.0"
+
+namespace machinery {
+  prefix machinery
+  uri "https://www.selagraph.org/ns/machinery#"
+}
+
+models Machinery {
+  class InstructionSet {
+    attribute manufacturer { type String cardinality 1 }
+    attribute designation { type String cardinality 1 }
+    attribute "intended-use" { type String cardinality 1 }
+    attribute language { type String cardinality 1 }
+    attribute digital { type Boolean cardinality 1 }
+    attribute "online-url" { type String cardinality 1 }
+    attribute "retention-years" { type Number cardinality 1 }
+    attribute "access-marking" { type String cardinality 1 }
+    attribute "paper-on-request" { type Boolean cardinality 1 }
+    attribute "non-professional" { type Boolean cardinality 1 }
+    attribute "safety-paper" { type Boolean cardinality 1 }
+    attribute "declaration-url" { type String cardinality 1 }
+    attribute item { type InstructionItem cardinality 0..n }
+  }
+
+  class InstructionItem {
+    attribute code { type ItemCode cardinality 1 }
+    attribute text { type String cardinality 1 }
+    attribute applicable { type Boolean }
+  }
+
+  class TechnicalDocumentation {
+    attribute description { type String cardinality 1 }
+    attribute "risk-assessment" { type String cardinality 1 }
+    attribute instructions { type String cardinality 1 }
+    attribute "source-code" { type String }
+    attribute "self-evolving" { type String }
+  }
+
+  enum ItemCode {
+    value "manufacturer-details"
+    value "designation"
+    value "declaration-of-conformity"
+    value "general-description"
+    value "drawings-and-diagrams"
+    value "workstations"
+    value "intended-use"
+    value "misuse-warnings"
+    value "assembly-and-connection"
+    value "noise-and-vibration"
+    value "commissioning-and-operation"
+    value "residual-risks"
+    value "protective-measures"
+    value "tools"
+    value "stability"
+    value "transport-and-storage"
+    value "accident-and-breakdown"
+    value "maintenance"
+    value "spare-parts"
+    value "safety-functions"
+  }
+}
+
+profile machinery {
+  projection html { target: "html" }
+  projection pdf { target: "pdf" }
+  projection json { target: "json" }
+  projection jsonld { target: "jsonld" }
+}

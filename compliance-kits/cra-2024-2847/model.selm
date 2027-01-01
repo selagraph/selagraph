@@ -1,0 +1,54 @@
+lml "1.0"
+
+namespace cra {
+  prefix cra
+  uri "https://www.selagraph.org/ns/cra#"
+}
+
+models Cra {
+  class UserInformation {
+    attribute manufacturer { type String cardinality 1 }
+    attribute "trade-name" { type String }
+    attribute "postal-address" { type String cardinality 1 }
+    attribute email { type String cardinality 1 }
+    attribute website { type String }
+    attribute "single-point-of-contact" { type String cardinality 1 }
+    attribute "cvd-policy-url" { type String cardinality 1 }
+    attribute "product-name" { type String cardinality 1 }
+    attribute "product-type" { type String cardinality 1 }
+    attribute "unique-identification" { type String cardinality 1 }
+    attribute "intended-purpose" { type String cardinality 1 }
+    attribute "security-environment" { type String cardinality 1 }
+    attribute "essential-functionalities" { type String cardinality 1 }
+    attribute "security-properties" { type String cardinality 1 }
+    attribute "risk-circumstances" { type String cardinality 1 }
+    attribute "declaration-url" { type String }
+    attribute "technical-security-support" { type String cardinality 1 }
+    attribute "support-period-end" { type String cardinality 1 }
+    attribute "sbom-location" { type String }
+    attribute "availability-years" { type Number }
+    attribute instruction { type Instruction cardinality 0..n }
+  }
+
+  class Instruction {
+    attribute topic { type InstructionTopic cardinality 1 }
+    attribute text { type String cardinality 1 }
+    attribute applicable { type Boolean }
+  }
+
+  enum InstructionTopic {
+    value "secure-use"
+    value "data-change"
+    value "security-updates"
+    value "secure-decommissioning"
+    value "automatic-updates-off"
+    value "integrator"
+  }
+}
+
+profile cra {
+  projection html { target: "html" }
+  projection pdf { target: "pdf" }
+  projection json { target: "json" }
+  projection jsonld { target: "jsonld" }
+}

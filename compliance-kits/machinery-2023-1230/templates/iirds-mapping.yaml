@@ -1,0 +1,53 @@
+# Projection template: iiRDS / iiRDS-H mapping for the Machinery kit.
+# TEMPLATE ONLY — not a runnable engine target.
+# Adapter: https://github.com/selagraph/selagraph-rs/issues/149
+# Target vocabulary: iiRDS (http://iirds.tekom.de/iirds#), iiRDS/H, IEC 63485.
+# Verify every class and property IRI against the published ontology version
+# the adapter targets; the classes below are the iiRDS 1.1/1.2 core classes.
+status: template-only
+adapter: https://github.com/selagraph/selagraph-rs/issues/149
+source_model: machinery
+namespace: "https://www.selagraph.org/ns/machinery#"
+target: iiRDS
+notes:
+  - "No iirds target exists in engine 0.0.19; project --target iirds reports SG-Unresolved-006."
+  - "iiRDS 1.3 and the iec 63485 edition are 2027 work items; pin the version in the adapter."
+  - "The iiRDS InformationUnit classes are Package, Document, Topic and Fragment; annotate with instances, not the abstract InformationUnit."
+mapping:
+  - source: machinery.instruction-set
+    target: iirds:Document
+    properties:
+      - property: iirds:has-document-type
+        value: iirds:OperatingInstructions
+      - property: iirds:title
+        from: designation
+      - property: iirds:has-language
+        from: language
+      - property: iirds:relates-to-product-metadata
+        from: designation
+      - property: iirds:is-part-of-package
+        value: "the iiRDS Package generated for the instruction set"
+  - source: machinery.instruction-item
+    target: iirds:Topic
+    properties:
+      - property: iirds:has-topic-type
+        value: iirds:GenericTask
+        note: "use iirds:GenericConcept for descriptive items such as general-description"
+      - property: iirds:title
+        from: text
+      - property: iirds:has-content-lifecycle-status
+        value: released
+  - source: machinery.technical-documentation
+    target: iirds:Document
+    properties:
+      - property: iirds:has-document-type
+        value: "iirds:DocumentType instance for technical documentation (verify in the ontology)"
+      - property: iirds:title
+        from: description
+  - source: machinery.instruction-set.online-url
+    target: rendition-file-reference
+    properties:
+      - property: iirds:has-identity
+        from: online-url
+      - property: iirds:is-part-of-package
+        value: "the instruction-set package"

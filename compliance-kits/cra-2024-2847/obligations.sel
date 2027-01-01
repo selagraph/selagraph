@@ -1,0 +1,49 @@
+use primmel
+
+{
+type: primmel.requirement
+id: req-cra-annex-ii-user-info
+statement: "The product with digital elements shall be accompanied by the Annex II information and instructions to the user, in a language easily understood by users and market surveillance authorities."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-cra-art-13-availability
+statement: "The Annex II information shall be kept available to users and market surveillance authorities for at least 10 years after placing the product on the market, or for the support period, whichever is longer."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-cra-annex-ii-8-instructions
+statement: "Detailed instructions shall cover secure commissioning and use throughout the lifetime, the security impact of changes to the product, installation of security updates, secure decommissioning, turning off automatic security updates, and information for integrators where applicable."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-cra-annex-ii-7-support
+statement: "The user information shall state the type of technical security support offered and the end-date of the support period."
+obligation: shall
+}
+
+{
+type: primmel.requirement
+id: req-cra-annex-ii-9-sbom
+statement: "Where the manufacturer makes the software bill of materials available to the user, the information shall state where it can be accessed."
+obligation: may
+}
+
+{
+type: primmel.limit
+id: limit-cra-availability
+expression: "availability-years >= 10"
+}
+
+{
+type: primmel.conformance-test
+id: test-cra-annex-ii-user-info
+requirement: "req-cra-annex-ii-user-info"
+method: "Selagraph assertions A-CRA-01 to A-CRA-08"
+}

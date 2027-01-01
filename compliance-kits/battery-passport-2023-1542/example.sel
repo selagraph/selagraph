@@ -1,0 +1,74 @@
+use dpp from "model.selm"
+
+{
+type: dpp.battery-passport
+id: passport
+identifier: "urn:iso:std:iso:15459:1:AB12345"
+category: industrial
+manufacturer: "Example Cells S.A."
+model: "CellPack 48V 100Ah"
+qr-link: "https://example.org/dpp/AB12345"
+registry: "https://example.org/dpp-registry/AB12345"
+
+model-data {
+  type: dpp.battery-model-data
+  material-composition: "Lithium iron phosphate (LFP), graphite anode"
+  hazardous-substances: "No mercury, cadmium or lead above the threshold"
+  critical-raw-materials: "Lithium, graphite"
+  carbon-footprint: "42 kg CO2e per kWh (declaration under Article 7)"
+  responsible-sourcing: "Due diligence report published under Article 52(3)"
+  recycled-content: "Cobalt 16 %, lithium 6 %, nickel 6 %, lead 85 %"
+  renewable-content: "38 %"
+  rated-capacity: "100 Ah"
+  voltage: "40.0 V to 58.4 V; 50.0 V nominal"
+  power-capability: "5 kW continuous"
+  expected-lifetime: "4000 cycles"
+  reference-test: "IEC 62660-3 reference cycle test"
+  temperature-range: "-20 °C to 60 °C"
+  warranty: "5 years"
+  round-trip-efficiency: "95 % initial; 92 % at 50 % cycle life"
+  internal-resistance: "8 mOhm cell, 14 mOhm pack"
+  c-rate: "1C"
+  marking: "Article 13(4) and (5) markings applied"
+  declaration-of-conformity: "https://example.org/doc/AB12345"
+  waste-information: "Collection and recycling information under Article 74(1)"
+  access: public
+
+  dismantling {
+    type: dpp.dismantling-information
+    exploded-diagram: "diagram-01.svg"
+    disassembly-sequence: "10 steps, fasteners listed in sequence"
+    fasteners: "M6 bolts, 8 off"
+    tools: "Torque wrench, insulated screwdriver"
+    cell-count: "16 cells, 2x8 layout"
+    safety-measures: "Discharge to 30 % SoC; wear class 0 gloves"
+    access: legitimate-interest
+  }
+}
+
+individual-data {
+  type: dpp.individual-battery-data
+  performance-durability: "100 Ah rated; 95 % after 1000 cycles"
+  state-of-health: "97 %"
+  status: original
+  use-data: "Charge-discharge cycles: 120; no accidents"
+  access: legitimate-interest
+}
+}
+
+assert #passport.identifier != nil
+assert #passport.category == "industrial"
+assert #passport.qr-link != nil
+assert #passport.model-data.access == "public"
+assert #passport.model-data.carbon-footprint != nil
+assert #passport.model-data.recycled-content != nil
+assert #passport.model-data.dismantling.access == "legitimate-interest"
+assert #passport.individual-data.status == "original"
+assert #passport.individual-data.state-of-health != nil
+assert #passport.model-data.dismantling.exploded-diagram != nil
+assert #passport.model-data.warranty != nil
+assert #passport.model-data.rated-capacity != nil
+assert #passport.model-data.expected-lifetime != nil
+assert #passport.model-data.reference-test != nil
+assert #passport.model-data.responsible-sourcing != nil
+assert #passport.model-data.declaration-of-conformity != nil
